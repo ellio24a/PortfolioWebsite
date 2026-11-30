@@ -11,7 +11,7 @@ function ContactMe() {
   return (
     <div className="page">
       <Navbar />
-      <main className="contact-page"> {/* HEADER */}
+      <main className="contact-page" id="main"> {/* HEADER */}
         <h1>Contact Me</h1>
 
         <div className="contact-card"> {/* CREATE GET IN TOUCH BOX  */}
@@ -28,7 +28,7 @@ function ContactMe() {
               className="contact-link"
             >
                 
-              <FaEnvelope /> {/* EMAIL LOGO */}
+              <FaEnvelope aria-hidden="true" /> {/* EMAIL LOGO (HIDDEN FROM SCREEN READERS, THE TEXT SAYS IT ALL) */}
               <span>26185032@studentmail.ul.ie</span>
             </a>
             <a
@@ -37,8 +37,8 @@ function ContactMe() {
               rel="noopener noreferrer" /* WEBSITE PROJECTIONS */
               className="contact-link"
             >
-              <FaLinkedin />  {/* LINKEDIN LOGO */}
-              <span>LinkedIn</span>
+              <FaLinkedin aria-hidden="true" />  {/* LINKEDIN LOGO */}
+              <span>LinkedIn<span className="sr-only"> (opens in new tab)</span></span>
             </a>
 
             <a
@@ -47,8 +47,8 @@ function ContactMe() {
               rel="noopener noreferrer"
               className="contact-link"
             >
-              <FaGithub /> {/* GIT LOGO */}
-              <span>GitHub</span>
+              <FaGithub aria-hidden="true" /> {/* GIT LOGO */}
+              <span>GitHub<span className="sr-only"> (opens in new tab)</span></span>
             </a>
 
           </div>

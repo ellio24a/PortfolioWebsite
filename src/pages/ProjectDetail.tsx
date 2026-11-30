@@ -11,7 +11,11 @@ import type { ProjectSection } from '../data/projects';
 // SMOOTH-SCROLLS TO A SECTION WHEN A "CONTENTS" LINK IS CLICKED
 const scrollTo = (id: string) => (e: MouseEvent) => {
   e.preventDefault();
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const target = document.getElementById(id);
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    target.focus({ preventScroll: true }); // SO SCREEN READERS CONTINUE READING FROM THE SECTION
+  }
 };
 
 // DRAWS ONE SECTION CARD (USED FOR BOTH THE GROUP REPORT AND THE REFLECTION)
@@ -19,6 +23,7 @@ function Section({ section, index }: { section: ProjectSection; index: number })
   return (
     <section
       id={section.id}
+      tabIndex={-1}
       className={[
         'project-detail-section',
         section.image ? 'has-image' : '',
@@ -113,7 +118,9 @@ function Section({ section, index }: { section: ProjectSection; index: number })
             {section.references.map((ref) => (
               <li key={ref.url}>
                 {ref.text}{' '}
-                <a href={ref.url} target="_blank" rel="noreferrer">Link</a>
+                <a href={ref.url} target="_blank" rel="noreferrer">
+                  Link<span className="sr-only"> (opens in new tab)</span>
+                </a>
               </li>
             ))}
           </ol>
@@ -131,8 +138,8 @@ function ProjectDetail() {
     return (
       <div className="page">
         <Navbar />
-        <main className="project-detail-page">
-          <Link to="/projects" className="back-to-projects">← Back to Projects</Link>
+        <main className="project-detail-page" id="main">
+          <Link to="/projects" className="back-to-projects"><span aria-hidden="true">←</span> Back to Projects</Link>
           <h1>Project not found</h1>
         </main>
         <Footer />
@@ -147,7 +154,7 @@ function ProjectDetail() {
   const reflectionAfter = reflection?.placeAfter;
   const reflectionBlock = reflection && (
     <div className="reflection">
-      <div className="reflection-banner" id="reflection">
+      <div className="reflection-banner" id="reflection" tabIndex={-1}>
         <h2>{reflection.title}</h2>
         {reflection.subtitle && <p>{reflection.subtitle}</p>}
       </div>
@@ -164,8 +171,8 @@ function ProjectDetail() {
     <div className="page">
       <Navbar />
 
-      <main className="project-detail-page">
-        <Link to="/projects" className="back-to-projects">← Back to Projects</Link>
+      <main className="project-detail-page" id="main">
+        <Link to="/projects" className="back-to-projects"><span aria-hidden="true">←</span> Back to Projects</Link>
 
         {/* TITLE + TAGLINE */}
         <header className="project-hero">
@@ -182,6 +189,8 @@ function ProjectDetail() {
             controls
             playsInline
             preload="metadata"
+            aria-label={`${project.title} video`}
+            aria-describedby={project.videoDescription ? 'video-description' : undefined}
           />
         ) : (
           project.image && (
@@ -191,6 +200,13 @@ function ProjectDetail() {
               alt={project.title}
             />
           )
+        )}
+
+        {/* DESCRIPTION OF THE VIDEO: HIDDEN ON SCREEN, BUT READ OUT BY SCREEN READERS */}
+        {project.video && project.videoDescription && (
+          <p className="sr-only" id="video-description">
+            Video description: {project.videoDescription}
+          </p>
         )}
 
         {/* QUICK FACTS STRIP */}
@@ -255,7 +271,8 @@ function ProjectDetail() {
         {/* REPORT LINK AGAIN AT THE END */}
         {project.report && (
           <a className="report-button" href={project.report.url} target="_blank" rel="noreferrer">
-            {project.report.label} ↗
+            {project.report.label} <span aria-hidden="true">↗</span>
+            <span className="sr-only"> (opens in new tab)</span>
           </a>
         )}
       </main>

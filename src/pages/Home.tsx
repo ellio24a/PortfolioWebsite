@@ -8,14 +8,15 @@ function Home() {
 
       <Navbar />
 
-      <main className="home-panels"> {/* ESTBLISHES THE SPLIT HOMEPAGE */}
+      <main className="home-panels" id="main">
+        <h1 className="sr-only">Abigail Elliott – UX Designer &amp; Developer</h1> {/* HIDDEN HEADING FOR SCREEN READERS */} {/* ESTBLISHES THE SPLIT HOMEPAGE */}
 
         <section className="home-panel projects-panel"> {/* ESTABLISHES AND NAMES THE PROJECT AND EXPERIENCE SECTIONS */}
           <div className="panel-content">
             <h2>Projects</h2>
 
             <Link to="/projects" className="learn-more"> {/* LINKS TO PROJECT PAGE */}
-              Learn More
+              Learn More<span className="sr-only"> about my projects</span>
             </Link>
           </div>
         </section>
@@ -25,7 +26,7 @@ function Home() {
             <h2>About Me</h2>
 
             <Link to="/about" className="learn-more"> {/* LINKS TO ABOUT ME PAGE */}
-              Learn More 
+              Learn More<span className="sr-only"> about me</span>
             </Link>
           </div>
         </section>

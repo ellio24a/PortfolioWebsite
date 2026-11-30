@@ -1508,3 +1508,95 @@ Project detail additions · CSS
   font-weight: bold;
   color: #143d19;
 }
+
+/* ===== ACCESSIBILITY ===== */
+
+/* HIDES TEXT VISUALLY BUT KEEPS IT FOR SCREEN READERS */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "SKIP TO MAIN CONTENT" LINK: HIDDEN UNTIL SOMEONE TABS TO IT */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background-color: #c9a24b;
+  color: #143d19;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* MY NAME IN THE NAV BAR (NOW A PARAGRAPH INSTEAD OF A HEADING) */
+.brand .brand-name {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+/* CLEAR FOCUS OUTLINES FOR KEYBOARD USERS */
+a:focus-visible,
+button:focus-visible,
+video:focus-visible {
+  outline: 3px solid #143d19;
+  outline-offset: 3px;
+}
+
+.home-header a:focus-visible,
+.site-footer a:focus-visible,
+.home-panel a:focus-visible {
+  outline-color: #c9a24b;
+}
+
+/* ELEMENTS THAT RECEIVE FOCUS FROM CODE DON'T NEED A VISIBLE OUTLINE */
+main:focus,
+h1[tabindex="-1"]:focus,
+section[tabindex="-1"]:focus,
+.reflection-banner:focus {
+  outline: none;
+}
+
+/* SHOW THE TILE DESCRIPTION WHEN A TILE IS REACHED WITH THE KEYBOARD, NOT JUST ON HOVER */
+.project-tile:focus-visible .project-overlay {
+  opacity: 1;
+}
+
+/* WRITTEN VIDEO DESCRIPTION UNDER EACH VIDEO */
+.video-description {
+  max-width: 70ch;
+  margin: -1rem 0 2rem;
+  font-size: 0.95rem;
+  color: #1f2d20;
+}
+
+/* HOVER COLOURS WITH ENOUGH CONTRAST TO READ */
+.resume-button:hover {
+  color: #143d19;
+}
+
+.contact-link:hover {
+  color: #143d19;
+  opacity: 1;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .brand .brand-name {
+    font-size: 1.7rem;
+  }
+}

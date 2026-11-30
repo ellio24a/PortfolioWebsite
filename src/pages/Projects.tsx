@@ -13,7 +13,7 @@ function Projects() {
     <div className="page">
       <Navbar />
 
-      <main className="projects-page">
+      <main className="projects-page" id="main">
         <h1>Projects</h1>
 
         <p className="projects-intro">  
@@ -27,7 +27,7 @@ function Projects() {
               className="project-tile"
               key={project.id} 
             >
-              <img src={project.image} alt={project.title} className="project-image" style={{ objectPosition: project.imagePosition }} />
+              <img src={project.image} alt="" className="project-image" style={{ objectPosition: project.imagePosition }} />
 
               <div className="project-overlay">
                 <h2>{project.title}</h2>
@@ -36,7 +36,7 @@ function Projects() {
                   {project.shortDescription}
                 </p>
 
-                <span>View Project →</span>
+                <span>View Project <span aria-hidden="true">→</span></span>
               </div>
             </Link>
           ))}

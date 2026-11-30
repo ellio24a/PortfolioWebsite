@@ -95,7 +95,8 @@ export type Project = {
   tagline?: string;               // ONE OR TWO SENTENCES UNDER THE TITLE
   video?: string;                 // AN .mp4 FILE YOU IMPORTED
   videoPoster?: string;           // IMAGE SHOWN BEFORE THE VIDEO STARTS
-  videoSquare?: boolean;          // true FOR A SQUARE (1:1) VIDEO SO IT ISN'T CROPPED
+  videoSquare?: boolean;
+  videoDescription?: string;      // WHAT HAPPENS IN THE VIDEO, FOR PEOPLE WHO CAN'T SEE IT          // true FOR A SQUARE (1:1) VIDEO SO IT ISN'T CROPPED
   imagePortrait?: boolean;        // true FOR A TALL (PORTRAIT) PROJECT IMAGE SO THE WHOLE PICTURE SHOWS AT THE TOP OF THE PAGE
   report?: { url: string; label: string };   // LINK TO THE FULL REPORT (e.g. A PDF)
   facts?: { label: string; value: string }[];
@@ -119,6 +120,8 @@ export const projects: Project[] = [
 
     video: easypixVideo,
     videoPoster: easypixPoster,
+    videoDescription:
+      "Lea packs her suitcase to leave Limerick and finds her Easypix camera on the bed. The video zooms into the camera lens and flashes back to her final day exploring Limerick with her friends, walking through the city and taking photos together. Each time a photo is taken, the footage freezes and the real developed 35mm photo appears. The video then zooms back out to Lea's bedroom and ends with a stop-motion shot of the camera surrounded by printed photos and the slogan Click Into the Moment. There is no dialogue: an upbeat acoustic track plays throughout, with shutter-click sound effects.",
 
     report: { url: easypixScreenplay, label: 'Download the screenplay (PDF)' },
 
@@ -315,6 +318,8 @@ export const projects: Project[] = [
 
     video: doraVideo,
     videoPoster: doraPoster,
+    videoDescription:
+      "A hand loads paper plates into the open foam-board prototype. The front screen, a strip of hand-drawn screens pulled through a frame, shows SELECT, and the user presses the arrow buttons to move through the cycle options DRY, SANITIZE and BOTH. After choosing BOTH, the screen shows PLACE LID. The user fits the clear lid over the plates and the screen shows CONFIRM. A blue progress bar fills while the cycle runs, and the screen then shows FINISH.",
     videoSquare: true,
 
     facts: [
@@ -410,6 +415,8 @@ export const projects: Project[] = [
 
     video: unityVideo,
     videoPoster: unityTitle,
+    videoDescription:
+      "A full playthrough of the game. It starts on a title screen showing a ringed planet over a red, rocky landscape, with Controls and Play buttons. In first-person view, holding a glowing blaster, the player moves through dark, angular arenas under a pink sky, shooting robot enemies marked with red triangles, with a health bar in the bottom corner and a compass at the top. When every enemy in a level is destroyed, an 'All objectives completed' message and a level complete screen appear and the next level loads. The third level takes place under a large moon with a different weapon. The video ends on a 'You WIN' screen with Menu and Play Again buttons.",
 
     facts: [
       { label: 'Type', value: 'University Unity course project' },

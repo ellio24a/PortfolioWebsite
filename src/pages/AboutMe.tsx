@@ -94,7 +94,7 @@ function AboutMe() {
     <div className="page">
       <Navbar />
 
-      <main className="experience-page"> {/* INITIALIZES THE PAGE */}
+      <main className="experience-page" id="main"> {/* INITIALIZES THE PAGE */}
 
         <h1 className="experience-title">About Me</h1>
 
@@ -266,7 +266,7 @@ function AboutMe() {
               </ul>
 
               <Link to={`/projects/${project.id}`} className="project-card-link">
-                View project →
+                View project<span className="sr-only">: {project.title}</span> <span aria-hidden="true">→</span>
               </Link>
             </div>
           ))}

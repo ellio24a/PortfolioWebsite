@@ -8,11 +8,14 @@ import ProjectDetail from './pages/ProjectDetail';
 import AboutMe from './pages/AboutMe';
 import ContactMe from './pages/ContactMe';
 
+import RouteFocus from './components/RouteFocus';
+
 import './App.css';
 
 function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}> {/* SO LINKS WORK UNDER /PortfolioWebsite/ ON GITHUB PAGES */}
+      <RouteFocus /> {/* SETS THE TAB TITLE AND MOVES SCREEN-READER FOCUS WHEN THE PAGE CHANGES */}
       <Routes>
 
         <Route

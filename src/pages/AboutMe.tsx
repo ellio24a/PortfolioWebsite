@@ -164,7 +164,7 @@ function AboutMe() {
             </p>
 
             <p>
-              Expected Graduation: 2028
+              Expected Graduation: 2027
             </p>
 
             <p>

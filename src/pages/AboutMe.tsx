@@ -89,6 +89,63 @@ const technicalProjects = [
   },
 ];
 
+/* MY JOURNEY TIMELINE. "projects" ARE OPTIONAL LINKS TO PROJECT PAGES (ids FROM projects.ts) */
+const journey: {
+  date: string;
+  title: string;
+  summary: string;   // ONE LINE SHOWN ON THE TIMELINE
+  text: string[];    // FULL STORY, SHOWN WHEN "READ MORE" IS OPENED
+  projects?: { id: string; title: string }[];
+}[] = [
+  {
+    date: '2021',
+    title: 'Starting out in Computer Science',
+    summary: "Began a computer science degree at Mount Holyoke because technology was something I'd always been good at.",
+    text: [
+      'I began my undergraduate degree in computer science at Mount Holyoke College because I knew I wanted to work with technology. It was something I had always been good at.',
+    ],
+  },
+  {
+    date: '2023',
+    title: 'Finding what I love',
+    summary: "Realized that coding wasn't my passion. Physically building technology was.",
+    text: [
+      "Around my junior year, I began to realize that while I was good at coding, it wasn't necessarily what I felt passionate about. What really excited me was physically handling and building technology.",
+    ],
+  },
+  {
+    date: '2024–2025',
+    title: 'iDesign: coding meets building',
+    summary: 'My first physical computing class, and the first time I combined coding with building.',
+    text: [
+      'In my senior year I took iDesign, my first physical computing class. It was where I made my Simon Says game, my mahogany milking stool and my end-grain cutting board. The stool and cutting board were more than woodworking: I built a Circuit Playground Express into each of them to give them a technical side.',
+      'iDesign was the first time I combined my coding skills with my passion for physically building things.',
+    ],
+    projects: [
+      { id: 'simon-says', title: 'Simon Says Memory Game' },
+      { id: 'mahogany-milking-stool', title: 'Mahogany Milking Stool' },
+      { id: 'endgrain-cutting-board', title: 'End-Grain Cutting Board' },
+    ],
+  },
+  {
+    date: '2025–2026',
+    title: 'Bringing AI into the workplace',
+    summary: 'Worked on integrating AI into the workplace, but knew I needed more hands-on work.',
+    text: [
+      'After graduating, I worked as a technical assistant at an insurance company. As well as supporting the brokers by writing up their quotes and processing their forms, I helped work out how to bring AI into the office to make our jobs run more smoothly, from automating inboxes to sorting files.',
+      'The AI integration work was the part I found most engaging, but I knew it was not what I wanted to do for the rest of my life. I needed more hands-on work.',
+    ],
+  },
+  {
+    date: '2026–Today',
+    title: 'UX/UI design at UL',
+    summary: "Studying UX/UI design, which brings together everything I'm passionate about.",
+    text: [
+      "That led me to research graduate programs, and I landed on UX/UI design because it combines everything I'm passionate about: technology, design and building things people can hold and use. Today I'm studying for my Master's in User Interaction and Experience Design at the University of Limerick.",
+    ],
+  },
+];
+
 function AboutMe() {
   return (
     <div className="page">
@@ -114,10 +171,8 @@ function AboutMe() {
 
             <p>
               I am most passionate about woodworking and physical technology. I find building something I
-              can hold to be incredibly rewarding, whether it's a lathe-turned stool, an end-grain cutting board or an
-              interactive game with its own hand-built box. Projects like these let me combine
-              design thinking with hands-on skills such as wiring, soldering, 3D printing and
-              power tools.
+              can hold to be incredibly rewarding, and I love combining design thinking with hands-on skills
+              such as wiring, soldering, 3D printing and power tools.
             </p>
 
             <p>
@@ -128,11 +183,44 @@ function AboutMe() {
             </p>
 
             <p>
-              Outside my studies, I captained the Mount Holyoke varsity track team and mentored
-              first-year computer science students, which taught me a lot about leadership,
-              communication and working with others.
+              When I'm not studying, you'll usually find me woodworking, reading, baking or hanging out with my cats.
             </p>
           </div>
+        </section>
+
+        {/* MY JOURNEY: A TIMELINE OF HOW I GOT TO GRAD SCHOOL */}
+        <section className="experience-section">
+          <h2>My Journey to UX & UI</h2>
+
+          <ol className="timeline">
+            {journey.map((step) => (
+              <li className="timeline-item" key={step.title}>
+                <p className="timeline-date">{step.date}</p>
+                <h3>{step.title}</h3>
+                <p className="timeline-summary">{step.summary}</p>
+
+                {/* FULL STORY, HIDDEN UNTIL "READ MORE" IS CLICKED */}
+                <details className="timeline-more">
+                  <summary>Read more<span className="sr-only"> about {step.title}</span></summary>
+                  {step.text.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+
+                  {step.projects && (
+                    <ul className="timeline-links">
+                      {step.projects.map((project) => (
+                        <li key={project.id}>
+                          <Link to={`/projects/${project.id}`}>
+                            {project.title} <span aria-hidden="true">→</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </details>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* SKILLS */}

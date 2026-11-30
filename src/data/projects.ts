@@ -50,6 +50,7 @@ import endgrainLayout from '../assets/endgrain/final-layout.jpg';
 import endgrainGlue from '../assets/endgrain/last-glue-up.jpg';
 import endgrainPreOil from '../assets/endgrain/pre-oil-board.jpg';
 import endgrainFinished from '../assets/endgrain/finished-board.jpg';
+import endgrainHandSensor from '../assets/endgrain/hand-sensor.jpg';
 
 // MAHOGANY MILKING STOOL FILES (ALL IN src/assets/stool/)
 import stoolTopGlued from '../assets/stool/top-glued.jpg';
@@ -59,6 +60,7 @@ import stoolLegs from '../assets/stool/finished-legs.jpg';
 import stoolJoined from '../assets/stool/joined-legs.jpg';
 import stoolFinal from '../assets/stool/final-stool.jpg';
 import stoolDrying from '../assets/stool/drying-finish.jpg';
+import stoolSensor from '../assets/stool/stool-sensor.jpg';
 
 // SIMON SAYS FILES (ALL IN src/assets/simon/)
 import simonWiring from '../assets/simon/figuring-out-wiring.jpg';
@@ -549,6 +551,15 @@ export const projects: Project[] = [
         ],
       },
       {
+        id: 'endgrain-technology',
+        heading: 'Adding Technology: Cut Prevention',
+        image: { src: endgrainHandSensor, alt: 'A hand wearing the cut-prevention prototype: an ultrasonic distance sensor on a wooden ring, wired to a Circuit Playground Express worn on the wrist' },
+        paragraphs: [
+          "Alongside the cutting board, I built a wearable to help prevent cuts. A distance sensor sits on the back of the user's hand, worn like a ring, and is wired to a Circuit Playground Express worn on the wrist like a bracelet. It could also be built into a glove.",
+          "If the knife gets too close to the user's hand, the Circuit Playground alerts them, giving them a chance to move their hand before they get cut.",
+        ],
+      },
+      {
         id: 'endgrain-gallery',
         heading: 'The Build in Pictures',
         gallery: [
@@ -569,7 +580,7 @@ export const projects: Project[] = [
       },
     ],
 
-    technologies: ['Woodworking', 'End-grain construction', 'Pattern design', 'Glue-up and clamping', 'Sanding and flattening', 'Edge beveling', 'Mineral oil finishing'],
+    technologies: ['Woodworking', 'End-grain construction', 'Pattern design', 'Glue-up and clamping', 'Sanding and flattening', 'Edge beveling', 'Mineral oil finishing', 'Circuit Playground Express', 'Ultrasonic distance sensor', 'Wearable design'],
   },
   {
     id: 'mahogany-milking-stool',
@@ -642,6 +653,15 @@ export const projects: Project[] = [
         ],
       },
       {
+        id: 'stool-technology',
+        heading: 'Adding Technology: Fall Warning',
+        image: { src: stoolSensor, alt: 'The finished stool with an ultrasonic distance sensor mounted on the back edge of the seat and wires running underneath' },
+        paragraphs: [
+          'The stool also has an interactive side. I mounted an ultrasonic distance sensor on the back edge of the seat and wired it to a Circuit Playground Express.',
+          "The sensor detects when the user's foot is approaching the back edge of the stool and warns them. The idea was to keep the user from falling off the stool, or at least give them fair warning when they were about to.",
+        ],
+      },
+      {
         id: 'stool-gallery',
         heading: 'The Build in Pictures',
         gallery: [
@@ -663,7 +683,7 @@ export const projects: Project[] = [
       },
     ],
 
-    technologies: ['Woodworking', 'Lathe turning', 'Wedged joinery', 'Bandsaw shaping', 'Wood gluing', 'Polyurethane finishing', 'Furniture design'],
+    technologies: ['Woodworking', 'Lathe turning', 'Wedged joinery', 'Bandsaw shaping', 'Wood gluing', 'Polyurethane finishing', 'Furniture design', 'Circuit Playground Express', 'Ultrasonic distance sensor'],
   },
   {
     id: 'simon-says',

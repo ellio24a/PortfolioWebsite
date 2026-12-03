@@ -31,6 +31,8 @@ function Section({ section, index }: { section: ProjectSection; index: number })
         'project-detail-section',
         section.image ? 'has-image' : '',
         section.image && index % 2 === 1 ? 'image-left' : '',
+        section.thumbnail ? 'has-thumb' : '',                        /* PHOTO THUMBNAIL THAT STAYS IN VIEW WHILE YOU SCROLL */
+        section.thumbnail && index % 2 === 1 ? 'thumb-left' : '',    /* ALTERNATES SIDES, LIKE THE SECTION PICTURES */
       ].join(' ')}
     >
       {/* SECTION PICTURE (OPTIONAL) */}
@@ -38,16 +40,16 @@ function Section({ section, index }: { section: ProjectSection; index: number })
         <img className="section-image" src={section.image.src} alt={section.image.alt} />
       )}
 
+      {/* SMALL PHOTO BESIDE THE TEXT THAT STAYS IN VIEW AS YOU SCROLL. CLICKING IT OPENS THE FULL-SIZED VERSION IN A NEW TAB */}
+      {section.thumbnail && (
+        <a className="section-thumb" href={section.thumbnail.full} target="_blank" rel="noreferrer">
+          <img src={section.thumbnail.thumb} alt={section.thumbnail.alt} />
+          <span className="sr-only"> (opens full size in a new tab)</span>
+        </a>
+      )}
+
       <div className="section-text">
         {/* EVERYTHING BELOW IS OPTIONAL: EACH PART ONLY SHOWS UP IF THAT SECTION IN PROJECTS.TS INCLUDES IT */}
-        {/* SMALL PHOTO FLOATED BESIDE THE TEXT. CLICKING IT OPENS THE FULL-SIZED VERSION IN A NEW TAB */}
-        {section.thumbnail && (
-          <a className="section-thumb" href={section.thumbnail.full} target="_blank" rel="noreferrer">
-            <img src={section.thumbnail.thumb} alt={section.thumbnail.alt} />
-            <span className="sr-only"> (opens full size in a new tab)</span>
-          </a>
-        )}
-
         <h2>{section.heading}</h2>
 
         {/* BIG HIGHLIGHTED QUOTE, e.g. THE "CLICK INTO THE MOMENT" SLOGAN */}

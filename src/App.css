@@ -1207,26 +1207,44 @@ a:hover {
   color: #143d19;
 }
 
-/* PHOTOGRAPHY SERIES: ONE THUMBNAIL FLOATED TO THE RIGHT OF EACH PHOTO'S TEXT */
-.section-thumb {
-  float: right;
-  width: 180px;
-  margin: 0 0 1rem 1.5rem;
+/* PHOTOGRAPHY SERIES: TEXT ON ONE SIDE, THUMBNAIL ON THE OTHER (SAME IDEA AS .has-image) */
+.project-detail-section.has-thumb {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 2rem;
+  align-items: start;
 }
 
-/* STOPS THE FLOATED THUMBNAIL FROM HANGING OUT OF THE BOTTOM OF ITS CARD */
-.section-text::after {
-  content: "";
-  display: block;
-  clear: both;
+/* THE THUMBNAIL STAYS IN VIEW WHILE YOU SCROLL THROUGH THE TEXT */
+.has-thumb .section-thumb {
+  order: 2;                         /* THUMBNAIL ON THE RIGHT */
+  position: sticky;
+  top: 1.5rem;
+}
+
+/* EVERY SECOND PHOTO SECTION PUTS THE THUMBNAIL ON THE LEFT */
+.has-thumb.thumb-left {
+  grid-template-columns: 200px 1fr;
+}
+
+.has-thumb.thumb-left .section-thumb {
+  order: 0;
 }
 
 /* PHOTOGRAPHY SERIES: SMALLER SCREENS */
 @media (max-width: 650px) {
-  .section-thumb {
-    float: none;
+  /* ON PHONES THE THUMBNAIL SITS ABOVE THE TEXT INSTEAD OF BESIDE IT */
+  .project-detail-section.has-thumb,
+  .has-thumb.thumb-left {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .has-thumb .section-thumb,
+  .has-thumb.thumb-left .section-thumb {
+    order: 0;
+    position: static;
     width: 160px;
-    margin: 0 0 1rem;
   }
 
   .section-thumbs figure {

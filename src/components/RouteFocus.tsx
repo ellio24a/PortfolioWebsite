@@ -3,22 +3,24 @@
    2. SCROLLS TO THE TOP AND MOVES FOCUS TO THE MAIN HEADING, SO SCREEN READERS ANNOUNCE THE NEW PAGE */
 
 import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom'; /* GIVES ME THE CURRENT WEB ADDRESS SO I KNOW WHEN THE PAGE CHANGES */
 
 function RouteFocus() {
-  const { pathname } = useLocation();
-  const firstLoad = useRef(true);
+  const { pathname } = useLocation(); /* THE PART OF THE ADDRESS AFTER THE SITE NAME, e.g. "/projects" */
+  const firstLoad = useRef(true); /* REMEMBERS WHETHER THIS IS THE FIRST PAGE THE VISITOR HAS LOADED */
 
+  /* THE CODE INSIDE useEffect RUNS AFTER THE PAGE DRAWS, AND AGAIN EVERY TIME "pathname" CHANGES */
   useEffect(() => {
     // WAIT ONE FRAME SO THE NEW PAGE HAS RENDERED
     const frame = requestAnimationFrame(() => {
-      const heading = document.querySelector<HTMLElement>('main h1');
-      const name = heading?.textContent?.trim();
+      const heading = document.querySelector<HTMLElement>('main h1'); /* THE MAIN HEADING OF THE NEW PAGE */
+      const name = heading?.textContent?.trim(); /* ITS TEXT, e.g. "Projects" ("?." MEANS DON'T CRASH IF THERE IS NO HEADING) */
 
+      /* PICKS THE BROWSER TAB TITLE */
       if (!name) {
         document.title = 'Abigail Elliott | Portfolio';
       } else if (name.startsWith('Abigail Elliott')) {
-        document.title = name;
+        document.title = name; /* THE HOME PAGE HEADING ALREADY STARTS WITH MY NAME */
       } else {
         document.title = `${name} | Abigail Elliott`;
       }
@@ -29,17 +31,17 @@ function RouteFocus() {
         return;
       }
 
-      window.scrollTo(0, 0);
+      window.scrollTo(0, 0); /* START THE NEW PAGE AT THE TOP */
       if (heading) {
-        heading.setAttribute('tabindex', '-1');
-        heading.focus();
+        heading.setAttribute('tabindex', '-1'); /* LETS THE HEADING RECEIVE FOCUS */
+        heading.focus(); /* SCREEN READERS NOW READ THE NEW PAGE'S HEADING OUT LOUD */
       }
     });
 
-    return () => cancelAnimationFrame(frame);
+    return () => cancelAnimationFrame(frame); /* CLEAN-UP: CANCELS THE WAITING FRAME IF THE PAGE CHANGES AGAIN QUICKLY */
   }, [pathname]);
 
-  return null;
+  return null; /* THIS COMPONENT DOESN'T SHOW ANYTHING ON SCREEN, IT ONLY RUNS THE CODE ABOVE */
 }
 
 export default RouteFocus;

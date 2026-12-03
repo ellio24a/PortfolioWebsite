@@ -1,4 +1,13 @@
 /* SETS UP EACH PROJECT PAGE */
+/* THIS FILE HOLDS ALL THE CONTENT FOR MY PROJECTS. PROJECTS.TSX USES IT TO MAKE THE TILES AND
+   PROJECTDETAIL.TSX USES IT TO BUILD EACH PROJECT PAGE, SO ADDING A NEW PROJECT ONLY MEANS ADDING DATA HERE.
+   THE FILE IS SPLIT INTO THREE PARTS:
+   1. IMPORTS: EVERY PICTURE, VIDEO AND PDF THE PROJECT PAGES USE
+   2. TYPES: THE SHAPE EACH PROJECT HAS TO FOLLOW, SO TYPESCRIPT WARNS ME IF I LEAVE SOMETHING OUT OR MISTYPE IT
+   3. THE PROJECTS LIST ITSELF, IN THE ORDER THE TILES APPEAR ON THE PROJECTS PAGE */
+
+/* ===== 1. IMPORTS ===== */
+/* IMPORTING FILES (INSTEAD OF TYPING THEIR PATHS) LETS VITE CHECK THEY EXIST AND GIVE THEM THE RIGHT ADDRESS ON GITHUB PAGES */
 
 // EASYPIX FILES (ALL IN src/assets/easypix/)
 import easypixTile from '../assets/Easypix.png';
@@ -69,14 +78,24 @@ import simonSkeletonTop from '../assets/simon/skeleton-top-view.jpg';
 import simonFinalWiring from '../assets/simon/final-wiring-layout.jpg';
 import simonPainted from '../assets/simon/painted-game.jpg';
 
+// PHOTOGRAPHY SERIES FILES (ALL IN src/assets/photography/). EACH PHOTO HAS A SMALL THUMBNAIL AND THE FULL-SIZED EDITED VERSION
+import photoHeadshotThumb from '../assets/photography/headshot-edited-thumb.jpg';
+import photoHeadshotFull from '../assets/photography/headshot-edited-full.jpg';
+import photoBeachThumb from '../assets/photography/beach-edited-thumb.jpg';
+import photoBeachFull from '../assets/photography/beach-edited-full.jpg';
+import photoTrinketThumb from '../assets/photography/trinket-edited-thumb.jpg';
+import photoTrinketFull from '../assets/photography/trinket-edited-full.jpg';
+
+/* ===== 2. TYPES ===== */
 // DESCRIBES WHAT A PROJECT CAN CONTAIN. A "?" MEANS THE FIELD IS OPTIONAL.
+/* ONE SECTION (CARD) ON A PROJECT PAGE. ONLY id AND heading ARE REQUIRED, EVERYTHING ELSE IS OPTIONAL */
 export type ProjectSection = {
   id: string;                               // USED FOR THE "CONTENTS" LINKS
   heading: string;
   paragraphs?: string[];                    // EACH STRING BECOMES ITS OWN PARAGRAPH
   quote?: string;                           // BIG HIGHLIGHTED LINE (e.g. A SLOGAN)
   image?: { src: string; alt: string };     // PICTURE SHOWN BESIDE THE TEXT
-  references?: { text: string; url: string }[];
+  references?: { text: string; url: string }[]; // NUMBERED SOURCES WITH LINKS
   items?: {                                 // CARDS WITH PICTURES, A TITLE + BULLET POINTS
     title: string;
     points: string[];
@@ -86,10 +105,13 @@ export type ProjectSection = {
   stats?: { value: string; label: string }[];      // BIG NUMBERS (e.g. SURVEY RESULTS)
   steps?: { src: string; caption: string }[];      // NUMBERED STEP-BY-STEP PICTURES
   bullets?: string[];                              // SIMPLE BULLET LIST
+  thumbnail?: { thumb: string; full: string; alt: string };                      // ONE SMALL PHOTO BESIDE THE TEXT THAT OPENS FULL SIZE WHEN CLICKED
+  thumbnails?: { thumb: string; full: string; alt: string; caption?: string }[]; // A ROW OF SMALL PHOTOS THAT OPEN FULL SIZE WHEN CLICKED
 };
 
+/* ONE WHOLE PROJECT: ITS TILE ON THE PROJECTS PAGE AND EVERYTHING ON ITS OWN PAGE */
 export type Project = {
-  id: string;
+  id: string;                     // THE PROJECT'S WEB ADDRESS, e.g. /projects/simon-says (MUST BE UNIQUE)
   title: string;
   image?: string;                 // PICTURE ON THE PROJECTS PAGE TILE
   imagePosition?: string;         // WHICH PART OF THE TILE PICTURE TO SHOW, e.g. 'center top' (DEFAULT IS THE CENTRE)
@@ -97,13 +119,14 @@ export type Project = {
   tagline?: string;               // ONE OR TWO SENTENCES UNDER THE TITLE
   video?: string;                 // AN .mp4 FILE YOU IMPORTED
   videoPoster?: string;           // IMAGE SHOWN BEFORE THE VIDEO STARTS
-  videoSquare?: boolean;
-  videoDescription?: string;      // WHAT HAPPENS IN THE VIDEO, FOR PEOPLE WHO CAN'T SEE IT          // true FOR A SQUARE (1:1) VIDEO SO IT ISN'T CROPPED
+  videoSquare?: boolean;          // true FOR A SQUARE (1:1) VIDEO SO IT ISN'T CROPPED
+  videoDescription?: string;      // WHAT HAPPENS IN THE VIDEO, FOR PEOPLE WHO CAN'T SEE IT
+  hideImageOnPage?: boolean;      // true TO ONLY USE THE IMAGE FOR THE TILE, NOT AT THE TOP OF THE PROJECT PAGE
   imagePortrait?: boolean;        // true FOR A TALL (PORTRAIT) PROJECT IMAGE SO THE WHOLE PICTURE SHOWS AT THE TOP OF THE PAGE
   report?: { url: string; label: string };   // LINK TO THE FULL REPORT (e.g. A PDF)
-  facts?: { label: string; value: string }[];
-  sections: ProjectSection[];
-  technologies: string[];
+  facts?: { label: string; value: string }[]; // THE GREEN QUICK-FACTS STRIP UNDER THE VIDEO
+  sections: ProjectSection[];     // THE MAIN CARDS ON THE PAGE, IN ORDER
+  technologies: string[];        // THE TAGS IN "TOOLS & SKILLS" (HIDDEN IF EMPTY)
   reflection?: {                  // PERSONAL REFLECTION, SHOWN AFTER THE GROUP REPORT
     title: string;
     subtitle?: string;
@@ -112,7 +135,10 @@ export type Project = {
   };
 };
 
+/* ===== 3. THE PROJECTS LIST ===== */
+/* ": Project[]" TELLS TYPESCRIPT EVERY ENTRY MUST FOLLOW THE Project TYPE ABOVE */
 export const projects: Project[] = [
+  /* ---------- PROJECT 1. EASYPIX ADVERTISEMENT VIDEO (GROUP REPORT + MY REFLECTION) ---------- */
   {
     id: 'project-one',
     title: 'Easypix Advertisement Video',
@@ -224,6 +250,7 @@ export const projects: Project[] = [
 
     technologies: ['CapCut', 'iPhone 17', 'Tripod', '35mm Film', 'Screenplay & Storyboard', 'Stop-Motion', 'Sound Design'],
 
+    /* MY PERSONAL REFLECTION. IT GETS ITS OWN GREEN BANNER AND IS SLOTTED INTO THE PAGE AFTER THE SECTION NAMED IN placeAfter */
     reflection: {
       title: 'My Reflection',
       placeAfter: 'conclusion',     // SHOWS AFTER "CONCLUSION". DELETE THIS LINE TO PUT IT AT THE VERY END
@@ -311,6 +338,7 @@ export const projects: Project[] = [
   },
 
   //SAME STRUCTURE FOR EACH PROJECT
+  /* ---------- PROJECT 2. DORA: INTERACTIVE DISH DRYER ---------- */
   {
     id: 'project-two',
     title: 'DORA: Interactive Dish Dryer',
@@ -408,6 +436,7 @@ export const projects: Project[] = [
 
     technologies: ['Mind Mapping', 'Brainstorming', 'Sketching', 'User Survey', 'Cardboard Prototyping', 'Foam Board', 'Storyboarding', 'Wizard of Oz', 'Heuristic Evaluation'],
   },
+  /* ---------- PROJECT 3. UNITY FPS GAME ---------- */
   {
     id: 'unity-fps-game',
     title: 'Unity FPS Game',
@@ -491,6 +520,7 @@ export const projects: Project[] = [
 
     technologies: ['Unity 2020.3', 'C#', 'FPS Microgame template', 'Level design', 'Scene management', 'Prefabs', 'Materials and textures'],
   },
+  /* ---------- PROJECT 4. END-GRAIN CUTTING BOARD ---------- */
   {
     id: 'endgrain-cutting-board',
     title: 'Endgrain Cutting Board',
@@ -582,6 +612,7 @@ export const projects: Project[] = [
 
     technologies: ['Woodworking', 'End-grain construction', 'Pattern design', 'Glue-up and clamping', 'Sanding and flattening', 'Edge beveling', 'Mineral oil finishing', 'Circuit Playground Express', 'Ultrasonic distance sensor', 'Wearable design'],
   },
+  /* ---------- PROJECT 5. MAHOGANY MILKING STOOL ---------- */
   {
     id: 'mahogany-milking-stool',
     title: 'Mahogany Milking Stool',
@@ -685,6 +716,7 @@ export const projects: Project[] = [
 
     technologies: ['Woodworking', 'Lathe turning', 'Wedged joinery', 'Bandsaw shaping', 'Wood gluing', 'Polyurethane finishing', 'Furniture design', 'Circuit Playground Express', 'Ultrasonic distance sensor'],
   },
+  /* ---------- PROJECT 6. SIMON SAYS MEMORY GAME ---------- */
   {
     id: 'simon-says',
     title: 'Simon Says',
@@ -788,5 +820,67 @@ export const projects: Project[] = [
     ],
 
     technologies: ['Circuit Playground Express', 'Electronics and wiring', 'Alligator clip prototyping', 'Cable management', 'Woodworking', 'Painting and finishing', 'Interaction design'],
+  },
+  /* ---------- PROJECT 7. PHOTOGRAPHY SERIES (BLOG ENTRY) ---------- */
+  /* THE BRIEF: ONLY THE EDITED PHOTOS, SHOWN AS THUMBNAILS THAT OPEN THE FULL-SIZED VERSION WHEN CLICKED */
+  {
+    id: 'photography-series',
+    title: 'Photography Series',
+    image: photoBeachThumb,          // TILE PICTURE ON THE PROJECTS PAGE
+    hideImageOnPage: true,           // NO BIG PICTURE AT THE TOP, THE PHOTOS ONLY APPEAR AS THUMBNAILS
+    shortDescription: 'Three edited photographs: a headshot, the Dingle coastline and my cat, Trinket.',
+    tagline: 'Three photographs, a headshot, a landscape and something I love, each edited to bring out its best.',
+
+    facts: [
+      { label: 'Type', value: 'Photography blog entry' },
+      { label: 'Photos', value: '3 (edited versions)' },
+      { label: 'Subjects', value: 'Headshot, landscape, my cat' },
+    ],
+
+    sections: [
+      {
+        id: 'photo-series',
+        heading: 'The Photographs',
+        paragraphs: ['Click on a photo to open the full-sized version.'],
+        thumbnails: [
+          { thumb: photoHeadshotThumb, full: photoHeadshotFull, alt: 'Edited headshot of Abby smiling, with autumn trees behind her', caption: 'Headshot' },
+          { thumb: photoBeachThumb, full: photoBeachFull, alt: 'Edited photo of a beach in Dingle with cliffs, green fields and a bright blue sky', caption: 'Aesthetic photograph: Dingle' },
+          { thumb: photoTrinketThumb, full: photoTrinketFull, alt: 'Edited photo of my tabby cat Trinket mid-yawn in a window hammock', caption: 'Something I love: Trinket' },
+        ],
+      },
+      {
+        id: 'photo-headshot',
+        heading: 'Headshot',
+        thumbnail: { thumb: photoHeadshotThumb, full: photoHeadshotFull, alt: 'Edited headshot of Abby smiling, with autumn trees behind her' },
+        paragraphs: [
+          'For my first photograph, I chose to take a headshot that focused on capturing a natural and friendly expression. I wanted the photograph to feel relaxed rather than overly formal, while still looking like a suitable portrait. I am positioned in the center of the image, with trees and an overcast sky in the background. I liked this setting because the autumn colors added some warmth to the photograph without taking too much attention away from the subject.',
+          'This photograph was taken using an iPhone 17 Pro Max with an aperture of f/1.78, ISO 100 and a shutter speed of 1/657 of a second. The wide aperture allowed plenty of light into the camera, while the fast shutter speed helped keep the image sharp. The relatively low ISO also helped maintain good image quality. The aperture also slightly blurred background which helped draw attention to my face while still showing the outdoor environment.',
+          'When editing the photograph, I increased the shadows by +10 to bring out darker details, particularly around my hair and clothing. I also increased the warmth by +9 to give my face a warmer appearance and bring out the fall colors in the background. Finally, I increased the definition by +15 to improve the clarity of details such as my hair and facial features. Overall, I wanted to improve the quality of the portrait while keeping it natural. I felt that the original photograph already captured the expression and atmosphere I was looking for, so I kept the edits relatively subtle.',
+        ],
+      },
+      {
+        id: 'photo-beach',
+        heading: 'Aesthetic Photograph',
+        thumbnail: { thumb: photoBeachThumb, full: photoBeachFull, alt: 'Edited photo of a beach in Dingle with cliffs, green fields and a bright blue sky' },
+        paragraphs: [
+          'For my second photograph, I chose a coastal landscape because I thought it was beautiful and I wanted a wider shot since my other photos are so close up. The photograph shows a beach in Dingle surrounded by cliffs and grassy land, with waves coming towards the shore and a bright blue sky overhead. I particularly liked how the blue of the sea and sky contrasted with the green grass and sandy beach. I wanted this photograph to capture the natural beauty of the landscape and the feeling of being somewhere peaceful and open.',
+          'The photograph was taken with an aperture of f/1.6, ISO 50 and a shutter speed of 1/4425 of a second. The wide aperture allowed plenty of light into the camera, while the extremely fast shutter speed helped capture the movement of the waves without noticeable motion blur. The low ISO was suitable for the bright outdoor conditions and helped maintain image quality. Although the aperture was wide, the distant landscape remained largely in focus, which is great for showing the different elements of the scenery. I landed on these settings primarily by messing around with the settings and taking different pictures. These settings gave me the best image.',
+          'When editing the photograph, I dropped the exposure by -10, highlights by -15 and brightness by -10 to tone down some of the brighter areas. I then increased the contrast by +15 to create more separation between the sea, sky and surrounding landscape. I also increased the saturation by +5 to make the colors slightly stronger and reduced the warmth by -10 to give the photograph a cooler appearance. Overall, I wanted the edited version to look slightly more dramatic while still maintaining the natural appearance of the landscape.',
+        ],
+      },
+      {
+        id: 'photo-trinket',
+        heading: 'Something I Love',
+        thumbnail: { thumb: photoTrinketThumb, full: photoTrinketFull, alt: 'Edited photo of my tabby cat Trinket mid-yawn in a window hammock' },
+        paragraphs: [
+          'For my final photograph, I chose to photograph my cat, Trinket, because I love him very much and miss him a lot being in Ireland. Unlike the other two photographs, this image captures a spontaneous moment rather than a traditional portrait or landscape. I had my mom take this photograph as I am not physically in the US, so I instructed her to take a bunch of different pictures with different camera settings to see which came out the best. I knew I wanted a cute photograph, so I told my mom to take pictures of him doing things around the house. She ended up with this one which I liked a lot. The window provides natural lighting, while the hammock and surrounding blinds help frame Trinket in the center of the image. I also liked how his unusual expression made the photograph more memorable to me.',
+          'This photograph was taken with an aperture of f/1.78, ISO 50 and a shutter speed of 1/58 of a second. The wide aperture helped the camera capture light indoors, while the low ISO helped reduce image noise. The shutter speed was much slower than in my other photographs, allowing more light to reach the camera sensor. This was helpful because the room was much darker than the window behind him. However, a slower shutter speed can also increase the risk of motion blur, particularly when photographing animals that might move unexpectedly but, in this case, he held the same position long enough that it worked out.',
+          'One of the main challenges with this photograph was the lighting. Because Trinket was sitting in front of a bright window, the background was much brighter than his face and body, making some of the details in his fur difficult to see. To improve the image, I increased the brilliance by +45 and shadows by +5 to bring out some of the darker details. I also increased the brightness, contrast and black point by +5 each. Finally, I made small color adjustments by increasing vibrance by +2 and saturation by +3. After messing around with the image for a long time these settings are what looked the best.',
+          'My aim was to make Trinket more visible without losing the natural lighting from the window. Although the background remains bright, I feel the edits help bring more attention to his face and expression. Overall, this was my favorite photograph, despite the issues with the brightness, because it has a personal meaning to me. While the headshot and beach photograph allowed me to explore more traditional photography techniques, this image showed me how photography can capture small, unexpected moments with my cat that I might otherwise not see being abroad.',
+        ],
+      },
+    ],
+
+    technologies: ['iPhone photography', 'Aperture, ISO and shutter speed', 'Composition', 'Natural lighting', 'Photo editing'],
   },
 ];

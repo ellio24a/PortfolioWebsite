@@ -1,7 +1,24 @@
 /* STYLING RULES FOR INDIVIDUAL WEBSITE COMPONENTS */
 
-/* SALIM CODE */
+/* TABLE OF CONTENTS: THIS FILE IS SPLIT INTO SECTIONS IN THE ORDER BELOW.
+   EACH SECTION HAS ITS DESKTOP STYLES FIRST, THEN ITS MOBILE STYLES (@media) AT THE END OF THAT SECTION.
+   1. GLOBAL STYLES
+   2. HEADER AND NAV BAR
+   3. FOOTER
+   4. HOME PAGE
+   5. PROJECTS PAGE
+   6. PROJECT DETAIL PAGES
+   7. ABOUT ME PAGE
+   8. CONTACT PAGE
+   9. ACCESSIBILITY */
 
+
+/* ==================================================
+   1. GLOBAL STYLES
+   BASE TEXT, BACKGROUND AND LINK STYLES USED ON EVERY PAGE
+   ================================================== */
+
+/* SALIM CODE */
 body {
   margin: 0; /* Remove default body margin */
   font-family: 'Helvetica Neue', Arial, sans-serif; /* Set default font family */
@@ -11,27 +28,25 @@ body {
   font-size: 18px; /* Set a default font-size */
 }
 
+/* DEFAULT LINK COLOUR FOR THE WHOLE SITE */
 a {
   text-decoration: none; /* Remove underline from links */
   color: #2f6b37; /* Set link color to purple */
 }
 
+/* LINKS GET UNDERLINED AND DARKER WHEN HOVERED */
 a:hover {
   text-decoration: underline; /* Underline links on hover */
   color: #143d19; 
 }
 
-/* SALIM CODE END */
 
-/* HOME PAGE */
-
-.home-page {
-  width: 100%;
-  min-height: 100vh;
-}
+/* ==================================================
+   2. HEADER AND NAV BAR
+   MY NAME ON THE LEFT AND THE PAGE LINKS ON THE RIGHT, SHOWN AT THE TOP OF EVERY PAGE
+   ================================================== */
 
 /* HEADER */
-
 .home-header {
   width: 100%;
   height: 90px;
@@ -48,24 +63,26 @@ a:hover {
   /**border-bottom: 4px solid #b5593c**/
 }
 
+/* MY NAME (OLD HEADING VERSION, KEPT IN CASE I SWITCH BACK) */
 .brand h1 {
   margin: 0;
   font-size: 2rem;
 }
 
+/* THE "UX DESIGNER & DEVELOPER" LINE UNDER MY NAME */
 .brand p {
   margin: 0;
   font-size: 1rem;
 }
 
 /* NAV BAR */
-
 .home-nav {
   display: flex;
   align-items: center;
   gap: 2rem;
 }
 
+/* EACH PAGE LINK IN THE NAV BAR */
 .home-nav a {
   color: white;
   text-decoration: none;
@@ -73,653 +90,24 @@ a:hover {
   font-weight: bold;
 }
 
+/* NAV LINKS TURN GOLD WHEN HOVERED */
 .home-nav a:hover {
   opacity: 1;
   color: #c9a24b;
 }
 
-/* SPLIT HOMEPAGE */
-
-.home-panels {
-  width: 100%;
-  height: calc(100vh - 90px);
-  display: flex;
-
-  gap: 1rem;             /* white space between the two pictures */
-  padding: 1rem;         /* white space around them and under the header */
-  box-sizing: border-box;  /* keeps the padding inside the 100vh height */
-  background-color: #acb7aa;
-}
-
-.home-panel {
-  flex: 1;                 /* replaces width: 50% so the gap fits */
-  height: 100%;
-
-  position: relative;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  background-size: cover;
-  background-position: center;
-
-  border-radius: 10px;     /* rounded corners (optional) */
-  overflow: hidden;        /* keeps the dark overlay inside the corners */
-}
-
-/* DARKEN BACKGROUND IMAGES */
-
-.home-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-
-  background-color: rgba(0, 0, 0, 0.4);
-}
-
-/* TEXT */
-
-.panel-content {
-  position: relative;
-  z-index: 1;
-
-  text-align: center;
-  color: white;
-}
-
-.panel-content h2 {
-  margin: 0 0 1rem;
-  font-size: 2.2rem;
-}
-
-/* LEARN MORE BUTTON */
-
-.learn-more {
-  display: inline-block;
-
-  padding: 0.8rem 1.5rem;
-
-  background-color: #143d19;
-  color: white;
-
-  text-decoration: none;
-  font-weight: bold;
-
-  border-radius: 6px;
-}
-
-.learn-more:hover {
-  background-color: #c9a24b;
-  color: #143d19;
-}
-/*  BACKGROUND IMAGES HOME PAGE */
-
-.projects-panel {
-  background-image: url('./assets/dora/prototype.jpg'); /* DORA PROTOTYPE PHOTO */
-}
-
-.experience-panel {
-  background-image: url('./assets/EditedHeadshot.jpg');
-}
-/* FOOTER */
-
-.site-footer {
-  width: 100%;
-  padding: 1rem;
-
-  background-color: #143d19;
-  color: white;
-
-  text-align: center;
-  box-sizing: border-box;
-}
-
-.site-footer p {
-  margin: 0 0 0.5rem;
-  font-size: 0.85rem;
-}
-
-.footer-icons {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.footer-icons a {
-  color: white;
-  font-size: 1.4rem;
-
-  display: flex;
-  align-items: center;
-
-  transition: opacity 0.2s ease,
-   transform 0.2s ease;
-}
-
-.footer-icons a:hover {
-  opacity: 1;
-  transform: translateY(-2px);
-  color: #c9a24b;
-}
-
-/* PROJECTS PAGE */
-
-.projects-page {
-  width: 90%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 4rem 0;
-  box-sizing: border-box;
-}
-
-.projects-page h1 {
-  text-align: center;
+/* MY NAME IN THE NAV BAR (NOW A PARAGRAPH INSTEAD OF A HEADING) */
+.brand .brand-name {
   margin: 0;
-  font-size: 3rem;
-  color: #143d19;
-}
-
-.projects-intro {
-  text-align: center;
-  margin: 0.5rem 0 3rem;
-  color: #3b4a3c;
-}
-
-.projects-intro::after {
-  content: "";
-  display: block;
-  width: 180px;
-  height: 4px;
-  margin: 1.5rem auto 0;
-  background-color: #143d19;
-  border-radius: 2px;
-}
-/* PROJECT GRID */
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
-
-/* PROJECT TILES */
-.project-tile {
-  position: relative;
-  height: 300px;
-  background-color: #f4f1ea;
-  border-radius: 12px;
-  overflow: hidden;
-  text-decoration: none;
-
-  /* SHADOW AROUND CARD */
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-
-  transition: transform 0.3s ease;
-}
-
-.project-tile:hover {
-  transform: translateY(-5px);
-}
-
-
-.project-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;   /* fills the tile without stretching */
-  display: block;
-}
-
-/* CARD HOVER MECHANICS*/
-.project-overlay {
-
-  position: absolute;
-  inset: 0;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  padding: 2rem;
-  box-sizing: border-box;
-
-  text-align: center;
-
-  background-color: #143d19;
-  color: white;
-
-  opacity: 0;
-
-  transition: opacity 0.3s ease;
-}
-
-.project-overlay h2 {
-  margin: 0 0 0.5rem;
-  color: white;
-  font-size: 1.8rem;
-}
-
-
-/* SHORT DESCRIPTION */
-.project-overlay p {
-  margin: 0 0 1rem;
-  color: white;
-}
-
-
-/* VIEW PROJECT TEXT */
-.project-overlay span {
-  color: white;
-  font-weight: bold;
-}
-
-
-/* PROJECT DESCRIPTION VISABLE ON HOVER*/
-.project-tile:hover .project-overlay {
-  opacity: 1;
-}
-
-.project-title {
-  /* FILLE PROJECT CARD*/
-  position: absolute;
-  inset: 0;
-
-  /* CENTERS TILE*/
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  margin: 0;
-
-  color: #143d19;
-  font-size: 1.8rem;
-}
-
-/* EXPERIENCE PAGE */
-
-.experience-page {
-  width: 90%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 4rem 0;
-  box-sizing: border-box;
-}
-
-.experience-title {
-  text-align: center;
-  margin: 0 0 3rem;
-  font-size: 3rem;
-  color: #143d19;
-}
-.experience-title::after {
-  content: "";
-  display: block;
-  width: 180px;
-  height: 4px;
-  margin: 1rem auto 0;       /* centred under the title */
-  background-color: #143d19;
-  border-radius: 2px;
-}
-
-
-/* EACH MAJOR SECT */
-
-.experience-section {
-  margin-bottom: 4rem;
-}
-
-.experience-section > h2 {
-  margin: 0 0 1rem;
-
-  color: #1f2d20;
   font-size: 2rem;
-}
-
-
-/* INDIVIDUAL EXP CARDS */
-
-.experience-card {
-  background-color: #f4f1ea;
-
-  padding: 2rem 2.5rem;
-  margin-bottom: 2rem;
-
-  border-radius: 12px;
-
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-
-/* CARD HEADINGS */
-
-.experience-card h3 {
-  margin: 0 0 0.75rem;
-
-  color: #143d19;
-
-  font-size: 1.6rem;
-}
-
-.experience-subtitle {
-  font-size: 1.15rem;
-  font-weight: 500;
-}
-
-
-/* DATES */
-
-.experience-date {
-  margin: 0 0 1rem;
-
-  color: #666;
-  font-size: 1rem;
-}
-
-
-/* SPACING */
-
-.experience-card p {
-  margin: 0.3rem 0;
-}
-
-
-/* BULLETS */
-
-.experience-card ul {
-  margin: 1rem 0 0;
-  padding-left: 1.5rem;
-}
-
-.experience-card li {
-  margin-bottom: 0.4rem;
-}
-
-
-/* RESUME DOWNLOAD */
-
-.resume-download {
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-}
-
-.resume-button {
-  display: inline-block;
-
-  padding: 1rem 1.5rem;
-
-  background-color: #143d19; 
-  color: #f4f1ea;
-
-  text-decoration: none;
-
-  font-size: 1.1rem;
   font-weight: bold;
-
-  border-radius: 6px;
-
-  transition:
-    background-color 0.3s ease,
-    transform 0.2s ease;
+  line-height: 1.2;
 }
 
-.resume-button:hover {
-  background-color: #c9a24b;
-  color: #f4f1ea;
-  text-decoration: none;
-
-  transform: translateY(-2px);
-}
-
-/* CONTACT PAGE */
-
-.contact-page {
-  width: 100%;
-  min-height: 650px;
-
-  padding: 4rem 2rem;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  box-sizing: border-box;
-
-  background-color: #acb7aa;
-}
-
-
-/* CONTACT ME HEADING */
-
-.contact-page > h1 {
-  margin: 0 0 3rem;
-
-  color: #143d19;
-
-  font-size: 4rem;
-  text-align: center;
-}
-.contact-page > h1::after {
-  content: "";
-  display: block;
-  width: 200px;
-  height: 4px;
-  margin: 1rem auto 0;
-  background-color: #143d19;
-  border-radius: 2px;
-}
-
-
-/* CONTACT INFO BOX */
-
-.contact-card {
-  width: 90%;
-  max-width: 550px;
-
-  padding: 3rem;
-
-  background-color: #f4f1ea;
-
-  border-radius: 12px;
-
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-
-  text-align: center;
-
-  box-sizing: border-box;
-}
-
-
-/* GET IN TOUCH CARD */
-
-.contact-card h2 {
-  margin: 0 0 1rem;
-
-  color: #143d19;
-
-  font-size: 2rem;
-}
-
-
-/* DESCRIPTION */
-
-.contact-message {
-  margin: 0 auto 2rem;
-
-  max-width: 400px;
-
-  color: #555;
-
-  font-size: 1.15rem;
-  line-height: 1.6;
-}
-
-
-/* CONTAINER FOR CONTACT LINKS */
-
-.contact-links {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  gap: 1rem;
-}
-
-
-/* INDIVIDUAL LINKS */
-
-.contact-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 0.75rem;
-
-  color: #143d19;
-
-  font-size: 1.15rem;
-  font-weight: bold;
-
-  text-decoration: none;
-
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
-}
-
-
-/* ICONS */
-
-.contact-link svg {
-  font-size: 1.6rem;
-}
-
-
-/* HOVER EFFECT */
-
-.contact-link:hover {
-  color: #c9a24b;
-  text-decoration: none;
-
-  opacity: 0.7;
-
-  transform: translateY(-2px);
-}
-/* PROJECT DETAIL PAGE */
-
-.project-detail-page {
-  width: 90%;
-  max-width: 1100px;
-
-  margin: 0 auto;
-  padding: 4rem 0;
-
-  box-sizing: border-box;
-}
-
-
-/* BACK BUTTON */
-
-.back-to-projects {
-  display: inline-block;
-
-  margin-bottom: 2rem;
-
-  color: #143d19;
-
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.back-to-projects:hover {
-  text-decoration: underline;
-}
-
-
-/* MAIN PROJECT HEADING */
-
-.project-detail-page > h1 {
-  margin: 0 0 1rem;
-
-  color: #143d19;
-
-  font-size: 3rem;
-}
-
-
-/* SHORT PROJECT INTRO */
-
-.project-detail-intro {
-  margin: 0 0 3rem;
-
-  color: #3b4a3c;
-
-  font-size: 1.25rem;
-  line-height: 1.6;
-}
-
-
-/* PROJECT INFORMATION SECTIONS */
-
-.project-detail-section {
-  margin-bottom: 2rem;
-  padding: 2rem;
-
-  background-color: #f4f1ea;
-
-  border-radius: 12px;
-
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-
-.project-detail-section h2 {
-  margin: 0 0 1rem;
-
-  color: #143d19;
-
-  font-size: 1.7rem;
-}
-
-
-.project-detail-section p {
-  margin: 0;
-
-  line-height: 1.7;
-}
-
-
-/* SKILLS TAGS */
-
-.technology-list {
-  display: flex;
-  flex-wrap: wrap;
-
-  gap: 0.75rem;
-}
-
-
-.technology-list span {
-  padding: 0.5rem 1rem;
-
-  background-color: #143d19;
-  color: white;
-
-  border-radius: 20px;
-
-  font-size: 0.9rem;
-  font-weight: bold;
-}
-/* MOBILE FIXES */
-
+/* HEADER AND NAV BAR: SCREENS 768px WIDE OR SMALLER */
 @media (max-width: 768px) {
-
+  /* MOBILE FIXES */
   /* NAVBAR */
-
   .home-header {
     height: auto;
     min-height: 0;
@@ -759,9 +147,171 @@ a:hover {
     font-size: 1rem;
   }
 
+  .brand .brand-name {
+    font-size: 1.7rem;
+  }
+}
 
+
+/* ==================================================
+   3. FOOTER
+   COPYRIGHT LINE AND CONTACT ICONS AT THE BOTTOM OF EVERY PAGE
+   ================================================== */
+
+/* FOOTER */
+.site-footer {
+  width: 100%;
+  padding: 1rem;
+
+  background-color: #143d19;
+  color: white;
+
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* COPYRIGHT LINE */
+.site-footer p {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+}
+
+/* ROW OF CONTACT ICONS, CENTRED */
+.footer-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* EACH ICON LINK, WITH A SMOOTH FADE AND LIFT ANIMATION */
+.footer-icons a {
+  color: white;
+  font-size: 1.4rem;
+
+  display: flex;
+  align-items: center;
+
+  transition: opacity 0.2s ease,
+   transform 0.2s ease;
+}
+
+/* ICONS LIFT SLIGHTLY AND TURN GOLD WHEN HOVERED */
+.footer-icons a:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  color: #c9a24b;
+}
+
+/* FOOTER: SCREENS 768px WIDE OR SMALLER */
+@media (max-width: 768px) {
+  /* FOOTER */
+  .site-footer {
+    padding: 1.5rem 1rem;
+  }
+}
+
+
+/* ==================================================
+   4. HOME PAGE
+   THE TWO BIG PICTURE PANELS (PROJECTS AND ABOUT ME) THAT FILL THE HOME PAGE
+   ================================================== */
+
+/* SALIM CODE END */
+/* HOME PAGE */
+.home-page {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* SPLIT HOMEPAGE */
+.home-panels {
+  width: 100%;
+  height: calc(100vh - 90px);
+  display: flex;
+
+  gap: 1rem;             /* white space between the two pictures */
+  padding: 1rem;         /* white space around them and under the header */
+  box-sizing: border-box;  /* keeps the padding inside the 100vh height */
+  background-color: #acb7aa;
+}
+
+/* EACH OF THE TWO PICTURE PANELS (THEY SHARE THE SPACE EQUALLY) */
+.home-panel {
+  flex: 1;                 /* replaces width: 50% so the gap fits */
+  height: 100%;
+
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-size: cover;
+  background-position: center;
+
+  border-radius: 10px;     /* rounded corners (optional) */
+  overflow: hidden;        /* keeps the dark overlay inside the corners */
+}
+
+/* DARKEN BACKGROUND IMAGES */
+.home-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* TEXT */
+.panel-content {
+  position: relative;
+  z-index: 1;
+
+  text-align: center;
+  color: white;
+}
+
+/* PANEL TITLES ("PROJECTS" AND "ABOUT ME") */
+.panel-content h2 {
+  margin: 0 0 1rem;
+  font-size: 2.2rem;
+}
+
+/* LEARN MORE BUTTON */
+.learn-more {
+  display: inline-block;
+
+  padding: 0.8rem 1.5rem;
+
+  background-color: #143d19;
+  color: white;
+
+  text-decoration: none;
+  font-weight: bold;
+
+  border-radius: 6px;
+}
+
+/* BUTTON TURNS GOLD WHEN HOVERED */
+.learn-more:hover {
+  background-color: #c9a24b;
+  color: #143d19;
+}
+
+/*  BACKGROUND IMAGES HOME PAGE */
+.projects-panel {
+  background-image: url('./assets/dora/prototype.jpg'); /* DORA PROTOTYPE PHOTO */
+}
+
+/* RIGHT PANEL PICTURE (THE ABOUT ME PANEL USES THE OLD "EXPERIENCE" CLASS NAME) */
+.experience-panel {
+  background-image: url('./assets/EditedHeadshot.jpg');
+}
+
+/* HOME PAGE: SCREENS 768px WIDE OR SMALLER */
+@media (max-width: 768px) {
   /* HOME PAGE  */
-
   .home-panels {
     height: auto;
     flex-direction: column;
@@ -787,10 +337,160 @@ a:hover {
     padding: 0.75rem 1.25rem;
     font-size: 1rem;
   }
+}
 
 
+/* ==================================================
+   5. PROJECTS PAGE
+   THE GRID OF PROJECT TILES, WITH THE GREEN DESCRIPTION THAT FADES IN ON HOVER
+   ================================================== */
+
+/* PROJECTS PAGE */
+.projects-page {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4rem 0;
+  box-sizing: border-box;
+}
+
+/* PAGE TITLE */
+.projects-page h1 {
+  text-align: center;
+  margin: 0;
+  font-size: 3rem;
+  color: #143d19;
+}
+
+/* SHORT LINE UNDER THE TITLE */
+.projects-intro {
+  text-align: center;
+  margin: 0.5rem 0 3rem;
+  color: #3b4a3c;
+}
+
+/* GREEN BAR UNDER THE INTRO LINE (MATCHES THE OTHER PAGES) */
+.projects-intro::after {
+  content: "";
+  display: block;
+  width: 180px;
+  height: 4px;
+  margin: 1.5rem auto 0;
+  background-color: #143d19;
+  border-radius: 2px;
+}
+
+/* PROJECT GRID */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+/* PROJECT TILES */
+.project-tile {
+  position: relative;
+  height: 300px;
+  background-color: #f4f1ea;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+
+  /* SHADOW AROUND CARD */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+  transition: transform 0.3s ease;
+}
+
+/* TILES LIFT SLIGHTLY WHEN HOVERED */
+.project-tile:hover {
+  transform: translateY(-5px);
+}
+
+/* TILE PICTURE FILLS THE WHOLE TILE */
+.project-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* fills the tile without stretching */
+  display: block;
+}
+
+/* CARD HOVER MECHANICS*/
+.project-overlay {
+
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 2rem;
+  box-sizing: border-box;
+
+  text-align: center;
+
+  background-color: #143d19;
+  color: white;
+
+  opacity: 0;
+
+  transition: opacity 0.3s ease;
+}
+
+/* PROJECT TITLE ON THE HOVER LAYER */
+.project-overlay h2 {
+  margin: 0 0 0.5rem;
+  color: white;
+  font-size: 1.8rem;
+}
+
+/* SHORT DESCRIPTION */
+.project-overlay p {
+  margin: 0 0 1rem;
+  color: white;
+}
+
+/* VIEW PROJECT TEXT */
+.project-overlay span {
+  color: white;
+  font-weight: bold;
+}
+
+/* PROJECT DESCRIPTION VISABLE ON HOVER*/
+.project-tile:hover .project-overlay {
+  opacity: 1;
+}
+
+/* OLD CENTRED TITLE FROM BEFORE THE TILES HAD PICTURES (NOT USED RIGHT NOW) */
+.project-title {
+  /* FILLE PROJECT CARD*/
+  position: absolute;
+  inset: 0;
+
+  /* CENTERS TILE*/
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin: 0;
+
+  color: #143d19;
+  font-size: 1.8rem;
+}
+
+/* SHOW THE TILE DESCRIPTION WHEN A TILE IS REACHED WITH THE KEYBOARD, NOT JUST ON HOVER */
+.project-tile:focus-visible .project-overlay {
+  opacity: 1;
+}
+
+/* PROJECTS PAGE: SCREENS 768px WIDE OR SMALLER */
+@media (max-width: 768px) {
   /* PROJECTS PAGE */
-
   .projects-page {
     width: 90%;
     padding: 2rem 0;
@@ -808,119 +508,126 @@ a:hover {
   .project-tile {
     height: 250px;
   }
-
-
-  /* PROJECT DETAIL PAGE */
-
-  .project-detail-page {
-    width: 90%;
-    padding: 2rem 0;
-  }
-
-  .project-detail-page > h1 {
-    font-size: 2.3rem;
-  }
-
-  .project-detail-intro {
-    font-size: 1.1rem;
-  }
-
-  .project-detail-section {
-    padding: 1.5rem;
-  }
-
-  .project-detail-section h2 {
-    font-size: 1.4rem;
-  }
-
-
-  /* CONTACT PAGE */
-
-  .contact-page {
-    min-height: auto;
-    padding: 2rem 1rem;
-  }
-
-  .contact-page > h1 {
-    font-size: 2.5rem;
-    margin-bottom: 2rem;
-  }
-
-  .contact-card {
-    width: 100%;
-    padding: 2rem 1rem;
-  }
-
-  .contact-card h2 {
-    font-size: 1.7rem;
-  }
-
-  .contact-message {
-    font-size: 1rem;
-  }
-
-  .contact-link {
-    font-size: 0.95rem;
-    overflow-wrap: anywhere;
-  }
-
-
-  /* FOOTER */
-
-  .site-footer {
-    padding: 1.5rem 1rem;
-  }
 }
-/* EXPERIENCE */
 
-@media (max-width: 650px) {
 
-  .experience-page {
-    width: 90%;
-    padding: 2rem 0;
-  }
+/* ==================================================
+   6. PROJECT DETAIL PAGES
+   THE LAYOUT EVERY PROJECT PAGE SHARES: TITLE, VIDEO, FACTS, CONTENTS, SECTIONS AND EXTRAS
+   ================================================== */
 
-  .experience-title {
-    font-size: 2.3rem;
-  }
+/* PROJECT DETAIL PAGE */
+.project-detail-page {
+  width: 90%;
+  max-width: 1100px;
 
-  .experience-section > h2 {
-    font-size: 1.6rem;
-  }
+  margin: 0 auto;
+  padding: 4rem 0;
 
-  .experience-card {
-    padding: 1.5rem;
-  }
-
-  .experience-card h3 {
-    font-size: 1.3rem;
-  }
-
-  .resume-button {
-    width: 100%;
-    text-align: center;
-    box-sizing: border-box;
-  }
-
+  box-sizing: border-box;
 }
-Project detail additions · CSS
+
+/* BACK BUTTON */
+.back-to-projects {
+  display: inline-block;
+
+  margin-bottom: 2rem;
+
+  color: #143d19;
+
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* UNDERLINE ON HOVER */
+.back-to-projects:hover {
+  text-decoration: underline;
+}
+
+/* MAIN PROJECT HEADING */
+.project-detail-page > h1 {
+  margin: 0 0 1rem;
+
+  color: #143d19;
+
+  font-size: 3rem;
+}
+
+/* SHORT PROJECT INTRO */
+.project-detail-intro {
+  margin: 0 0 3rem;
+
+  color: #3b4a3c;
+
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+/* PROJECT INFORMATION SECTIONS */
+.project-detail-section {
+  margin-bottom: 2rem;
+  padding: 2rem;
+
+  background-color: #f4f1ea;
+
+  border-radius: 12px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.project-detail-section h2 {
+  margin: 0 0 1rem;
+
+  color: #143d19;
+
+  font-size: 1.7rem;
+}
+
+.project-detail-section p {
+  margin: 0;
+
+  line-height: 1.7;
+}
+
+/* SKILLS TAGS */
+.technology-list {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.75rem;
+}
+
+/* EACH TOOL OR SKILL SHOWN AS A ROUNDED GREEN TAG */
+.technology-list span {
+  padding: 0.5rem 1rem;
+
+  background-color: #143d19;
+  color: white;
+
+  border-radius: 20px;
+
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
 /* ===== PROJECT DETAIL PAGE – NEW STYLES =====
    PASTE THIS AT THE BOTTOM OF App.css, AFTER EVERYTHING ELSE
    (OUTSIDE ANY @media BLOCK). IF YOU PASTED THE EARLIER VERSION,
    DELETE THAT FIRST AND USE THIS INSTEAD. */
- 
 /* TITLE AREA */
 .project-hero {
-  margin-bottom: 2rem;
+  /* margin-bottom: 2rem;  TURNED OFF ON PURPOSE: THIS RULE NEVER ACTUALLY WORKED BECAUSE OF A PASTED LABEL ABOVE IT, AND MY SPACING NOW COMES FROM THE GREEN BAR (.project-hero::after) */
 }
- 
+
+/* PROJECT TITLE */
 .project-hero h1 {
   margin: 0 0 0.75rem;
   color: #143d19;
   font-size: 3rem;
   line-height: 1.1;
 }
- 
+
+/* TAGLINE UNDER THE TITLE */
 .project-hero .project-detail-intro {
   margin: 0;
 }
@@ -936,7 +643,7 @@ Project detail additions · CSS
   background-color: #143d19;
   border-radius: 2px;
 }
- 
+
 /* VIDEO / IMAGE AT THE TOP */
 .project-media {
   display: block;
@@ -948,7 +655,7 @@ Project detail additions · CSS
   margin-bottom: 2rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
- 
+
 /* QUICK FACTS STRIP */
 .project-facts {
   display: grid;
@@ -960,19 +667,21 @@ Project detail additions · CSS
   border-radius: 12px;
   color: #f4f1ea;
 }
- 
+
+/* FACT LABEL, e.g. "TEAM" (SMALL GOLD CAPITALS) */
 .project-facts dt {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #c9a24b;
 }
- 
+
+/* FACT VALUE, e.g. "5 PEOPLE" */
 .project-facts dd {
   margin: 0.25rem 0 0;
   font-weight: bold;
 }
- 
+
 /* CONTENTS LINKS */
 .project-contents {
   display: flex;
@@ -981,13 +690,15 @@ Project detail additions · CSS
   gap: 0.5rem;
   margin-bottom: 2rem;
 }
- 
+
+/* THE WORD "CONTENTS" */
 .project-contents span {
   margin-right: 0.5rem;
   font-weight: bold;
   color: #143d19;
 }
- 
+
+/* EACH CONTENTS LINK, SHAPED LIKE A ROUNDED BUTTON */
 .project-contents a {
   padding: 0.35rem 0.9rem;
   background-color: #f4f1ea;
@@ -996,34 +707,35 @@ Project detail additions · CSS
   color: #143d19;
   text-decoration: none;
 }
- 
+
+/* CONTENTS BUTTONS TURN GOLD WHEN HOVERED */
 .project-contents a:hover {
   background-color: #c9a24b;
   text-decoration: none;
 }
- 
+
 /* SECTIONS */
 .project-detail-section {
   scroll-margin-top: 1.5rem;   /* SPACE ABOVE A SECTION WHEN JUMPED TO */
 }
- 
+
 .project-detail-section h2 {
   padding-bottom: 0.5rem;
   border-bottom: 3px solid #c9a24b;
   display: inline-block;
 }
- 
+
 .project-detail-section p {
   max-width: 70ch;
   margin: 0 0 1rem;
   font-size: 1.05rem;
   line-height: 1.75;
 }
- 
+
 .project-detail-section p:last-child {
   margin-bottom: 0;
 }
- 
+
 /* SECTIONS WITH A PICTURE: TEXT ON ONE SIDE, PICTURE ON THE OTHER */
 .project-detail-section.has-image {
   display: grid;
@@ -1031,7 +743,8 @@ Project detail additions · CSS
   gap: 2rem;
   align-items: start;
 }
- 
+
+/* THE SECTION PICTURE (STAYS IN VIEW WHILE YOU SCROLL THROUGH THE TEXT) */
 .has-image .section-image {
   order: 2;                         /* PICTURE ON THE RIGHT */
   width: 100%;
@@ -1041,15 +754,16 @@ Project detail additions · CSS
   position: sticky;                 /* STAYS IN VIEW WHILE YOU READ */
   top: 1.5rem;
 }
- 
+
+/* EVERY SECOND SECTION FLIPS THE COLUMNS SO THE PICTURE IS ON THE LEFT */
 .has-image.image-left {
   grid-template-columns: 1fr 1.5fr;
 }
- 
+
 .has-image.image-left .section-image {
   order: 0;                         /* PICTURE ON THE LEFT */
 }
- 
+
 /* SLOGAN / PULL QUOTE */
 .project-quote {
   margin: 0.5rem 0 1.5rem;
@@ -1060,27 +774,171 @@ Project detail additions · CSS
   font-weight: bold;
   font-style: italic;
 }
- 
+
 /* REFERENCES */
 .project-references {
   margin: 0;
   padding-left: 1.25rem;
   font-size: 0.95rem;
 }
- 
+
+/* SPACE BETWEEN REFERENCES */
 .project-references li {
   margin-bottom: 0.6rem;
 }
- 
+
 .project-references a {
   font-weight: bold;
+}
+
+/* WRITTEN VIDEO DESCRIPTION UNDER EACH VIDEO */
+.video-description {
+  max-width: 70ch;
+  margin: -1rem 0 2rem;
+  font-size: 0.95rem;
+  color: #1f2d20;
+}
+
+/* ===== PROJECT 2 (DORA) ADDITIONS ===== */
+/* SQUARE VIDEOS: SHOWN AT A SENSIBLE SIZE, CENTRED, NOT CROPPED */
+.project-media.is-square {
+  aspect-ratio: 1 / 1;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  object-fit: contain;
+}
+
+/* TALL (PORTRAIT) PROJECT IMAGE: SHOWS THE WHOLE PICTURE, CENTRED */
+.project-media.is-portrait {
+  width: auto;           /* THE PICTURE SETS ITS OWN SIZE, SO THERE ARE NO EMPTY BORDERS */
+  height: auto;
+  aspect-ratio: auto;
+  max-width: min(100%, 520px);
+  margin-left: auto;
+  margin-right: auto;
+  object-fit: initial;
+  background-color: transparent;
+}
+
+/* "READ THE FULL REPORT" BUTTON */
+.report-button {
+  display: inline-block;
+  margin: 0 0 2rem;
+  padding: 0.8rem 1.4rem; 
+  background-color: #143d19;
+  color: #f4f1ea; 
+  font-weight: bold;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* SWAPS TO DARK GREEN WHEN HOVERED */
+.report-button:hover {
+  background-color: #c9a24b; 
+  color: #f4f1ea;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* BIG NUMBERS (SURVEY STATS) */
+.section-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* EACH STAT CARD (DARK GREEN BOX) */
+.section-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.5rem;
+  background-color: #143d19;
+  border-radius: 10px;
+  color: #f4f1ea;
+  text-align: center;
+}
+
+/* THE BIG GOLD NUMBER */
+.stat-value {
+  font-size: 2.6rem;
+  font-weight: bold;
+  line-height: 1;
+  color: #c9a24b;
+}
+
+/* THE TEXT UNDER THE NUMBER */
+.stat-label {
+  font-size: 0.95rem;
+}
+
+/* SIMPLE BULLET LIST */
+.section-bullets {
+  max-width: 70ch;
+  margin: 1rem 0 0;
+  padding-left: 1.3rem;
+}
+
+.section-bullets li {
+  margin-bottom: 0.6rem;
+  line-height: 1.7;
+}
+
+/* NUMBERED STEP-BY-STEP PICTURES */
+.section-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+/* EACH STEP: PICTURE WITH A CAPTION UNDERNEATH */
+.section-steps li {
+  position: relative;
+  counter-increment: step;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* GOLD NUMBER BADGE IN THE CORNER OF EACH STEP (THE COUNTER COUNTS 1, 2, 3...) */
+.section-steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #c9a24b;
+  color: #143d19;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+/* SQUARE STEP PICTURES */
+.section-steps img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
 }
 
 /* ===== REFLECTION SECTION =====
    PASTE THIS AT THE VERY BOTTOM OF App.css (BELOW THE PROJECT DETAIL STYLES).
    IF YOU ALREADY PASTED AN EARLIER "REFLECTION SECTION" BLOCK, DELETE IT FIRST
    (FROM ITS "===== REFLECTION SECTION =====" COMMENT TO THE END OF THE FILE). */
-
 /* THE WHOLE REFLECTION SITS IN A SLIGHTLY DARKER PANEL SO IT'S CLEARLY
    SEPARATE FROM THE GROUP REPORT AROUND IT */
 .reflection {
@@ -1101,12 +959,14 @@ Project detail additions · CSS
   scroll-margin-top: 1.5rem;
 }
 
+/* "MY REFLECTION" TITLE */
 .reflection-banner h2 {
   margin: 0;
   font-size: 2.4rem;
   color: #f4f1ea;
 }
 
+/* GOLD BAR UNDER THE TITLE */
 .reflection-banner h2::after {
   content: "";
   display: block;
@@ -1117,6 +977,7 @@ Project detail additions · CSS
   border-radius: 2px;
 }
 
+/* MY NAME AND MODULE UNDER THE TITLE */
 .reflection-banner p {
   margin: 1rem 0 0;
   font-size: 0.95rem;
@@ -1156,6 +1017,7 @@ Project detail additions · CSS
   margin-top: 1.5rem;
 }
 
+/* EACH SHOT CARD (WHITE, WITH A GOLD EDGE) */
 .section-item {
   padding: 1.25rem 1.5rem;
   background-color: #ffffff;
@@ -1176,6 +1038,7 @@ Project detail additions · CSS
   gap: 0.75rem;
 }
 
+/* WIDE PICTURES ON THE SHOT CARDS */
 .section-item-pics img {
   display: block;
   width: 100%;
@@ -1184,6 +1047,7 @@ Project detail additions · CSS
   border-radius: 8px;
 }
 
+/* SHOT TITLE */
 .section-item h3 {
   margin: 0 0 0.75rem;
   color: #143d19;
@@ -1216,6 +1080,7 @@ Project detail additions · CSS
   margin: 0;
 }
 
+/* BEHIND-THE-SCENES PHOTOS ARE CROPPED TO THE SAME SHAPE */
 .section-gallery img {
   display: block;
   width: 100%;
@@ -1224,6 +1089,7 @@ Project detail additions · CSS
   border-radius: 8px;
 }
 
+/* PHOTO CAPTION */
 .section-gallery figcaption {
   margin-top: 0.5rem;
   font-size: 0.9rem;
@@ -1231,7 +1097,63 @@ Project detail additions · CSS
   color: #555;
 }
 
+/* PROJECT DETAIL PAGES: SCREENS 768px WIDE OR SMALLER */
 @media (max-width: 768px) {
+  /* PROJECT DETAIL PAGE */
+  .project-detail-page {
+    width: 90%;
+    padding: 2rem 0;
+  }
+
+  .project-detail-page > h1 {
+    font-size: 2.3rem;
+  }
+
+  .project-detail-intro {
+    font-size: 1.1rem;
+  }
+
+  .project-detail-section {
+    padding: 1.5rem;
+  }
+
+  .project-detail-section h2 {
+    font-size: 1.4rem;
+  }
+
+  /* MOBILE: STACK PICTURE ABOVE TEXT */
+  .project-hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .project-detail-section.has-image,
+  .has-image.image-left {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .has-image .section-image,
+  .has-image.image-left .section-image {
+    order: 0;
+    position: static;
+  }
+
+  .project-quote {
+    font-size: 1.4rem;
+  }
+
+  .project-detail-section p {
+    font-size: 1rem;
+  }
+
+  .stat-value {
+    font-size: 2.1rem;
+  }
+
+  .section-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .reflection {
     padding: 0.75rem;
   }
@@ -1248,177 +1170,208 @@ Project detail additions · CSS
     grid-template-columns: 1fr;
   }
 }
- 
-/* MOBILE: STACK PICTURE ABOVE TEXT */
-@media (max-width: 768px) {
-  .project-hero h1 {
-    font-size: 2.2rem;
-  }
- 
-  .project-detail-section.has-image,
-  .has-image.image-left {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
- 
-  .has-image .section-image,
-  .has-image.image-left .section-image {
-    order: 0;
-    position: static;
-  }
- 
-  .project-quote {
-    font-size: 1.4rem;
-  }
- 
-  .project-detail-section p {
-    font-size: 1rem;
-  }
-}
-/* ===== PROJECT 2 (DORA) ADDITIONS ===== */
 
-/* SQUARE VIDEOS: SHOWN AT A SENSIBLE SIZE, CENTRED, NOT CROPPED */
-.project-media.is-square {
-  aspect-ratio: 1 / 1;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-  object-fit: contain;
+
+/* PHOTOGRAPHY SERIES: ROW OF CLICKABLE THUMBNAILS */
+.section-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
 }
 
-/* TALL (PORTRAIT) PROJECT IMAGE: SHOWS THE WHOLE PICTURE, CENTRED */
-.project-media.is-portrait {
-  width: auto;           /* THE PICTURE SETS ITS OWN SIZE, SO THERE ARE NO EMPTY BORDERS */
-  height: auto;
-  aspect-ratio: auto;
-  max-width: min(100%, 520px);
-  margin-left: auto;
-  margin-right: auto;
-  object-fit: initial;
-  background-color: transparent;
+.section-thumbs figure {
+  margin: 0;
+  width: 200px;
 }
 
-/* "READ THE FULL REPORT" BUTTON */
-.report-button {
-  display: inline-block;
-  margin: 0 0 2rem;
-  padding: 0.8rem 1.4rem; 
-  background-color: #143d19;
-  color: #f4f1ea; 
+.section-thumbs img,
+.section-thumb img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+/* THUMBNAILS LIFT SLIGHTLY WHEN HOVERED TO SHOW THEY CAN BE CLICKED */
+.section-thumbs a:hover img,
+.section-thumb:hover img {
+  transform: translateY(-3px);
+}
+
+.section-thumbs figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
   font-weight: bold;
-  border-radius: 6px;
-  text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  color: #143d19;
 }
 
-.report-button:hover {
-  background-color: #c9a24b; 
+/* PHOTOGRAPHY SERIES: ONE THUMBNAIL FLOATED TO THE RIGHT OF EACH PHOTO'S TEXT */
+.section-thumb {
+  float: right;
+  width: 180px;
+  margin: 0 0 1rem 1.5rem;
+}
+
+/* STOPS THE FLOATED THUMBNAIL FROM HANGING OUT OF THE BOTTOM OF ITS CARD */
+.section-text::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* PHOTOGRAPHY SERIES: SMALLER SCREENS */
+@media (max-width: 650px) {
+  .section-thumb {
+    float: none;
+    width: 160px;
+    margin: 0 0 1rem;
+  }
+
+  .section-thumbs figure {
+    width: calc(50% - 0.75rem);
+  }
+}
+
+/* ==================================================
+   7. ABOUT ME PAGE
+   INTRO, JOURNEY TIMELINE, SKILLS, EDUCATION, EXPERIENCE CARDS AND RESUME BUTTON
+   ================================================== */
+
+/* EXPERIENCE PAGE */
+.experience-page {
+  width: 90%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4rem 0;
+  box-sizing: border-box;
+}
+
+/* PAGE TITLE ("ABOUT ME") */
+.experience-title {
+  text-align: center;
+  margin: 0 0 3rem;
+  font-size: 3rem;
+  color: #143d19;
+}
+
+/* GREEN BAR UNDER THE TITLE */
+.experience-title::after {
+  content: "";
+  display: block;
+  width: 180px;
+  height: 4px;
+  margin: 1rem auto 0;       /* centred under the title */
+  background-color: #143d19;
+  border-radius: 2px;
+}
+
+/* EACH MAJOR SECT */
+.experience-section {
+  margin-bottom: 4rem;
+}
+
+/* SECTION HEADINGS, e.g. "SKILLS" AND "WORK EXPERIENCE" */
+.experience-section > h2 {
+  margin: 0 0 1rem;
+
+  color: #1f2d20;
+  font-size: 2rem;
+}
+
+/* INDIVIDUAL EXP CARDS */
+.experience-card {
+  background-color: #f4f1ea;
+
+  padding: 2rem 2.5rem;
+  margin-bottom: 2rem;
+
+  border-radius: 12px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* CARD HEADINGS */
+.experience-card h3 {
+  margin: 0 0 0.75rem;
+
+  color: #143d19;
+
+  font-size: 1.6rem;
+}
+
+/* DEGREE NAME UNDER EACH SCHOOL */
+.experience-subtitle {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+/* DATES */
+.experience-date {
+  margin: 0 0 1rem;
+
+  color: #666;
+  font-size: 1rem;
+}
+
+/* SPACING */
+.experience-card p {
+  margin: 0.3rem 0;
+}
+
+/* BULLETS */
+.experience-card ul {
+  margin: 1rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.experience-card li {
+  margin-bottom: 0.4rem;
+}
+
+/* RESUME DOWNLOAD */
+.resume-download {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* GREEN DOWNLOAD BUTTON */
+.resume-button {
+  display: inline-block;
+
+  padding: 1rem 1.5rem;
+
+  background-color: #143d19; 
+  color: #f4f1ea;
+
+  text-decoration: none;
+
+  font-size: 1.1rem;
+  font-weight: bold;
+
+  border-radius: 6px;
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease;
+}
+
+/* BUTTON TURNS GOLD AND LIFTS WHEN HOVERED */
+.resume-button:hover {
+  background-color: #c9a24b;
   color: #f4f1ea;
   text-decoration: none;
+
   transform: translateY(-2px);
 }
 
-/* BIG NUMBERS (SURVEY STATS) */
-.section-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.section-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  padding: 1.5rem;
-  background-color: #143d19;
-  border-radius: 10px;
-  color: #f4f1ea;
-  text-align: center;
-}
-
-.stat-value {
-  font-size: 2.6rem;
-  font-weight: bold;
-  line-height: 1;
-  color: #c9a24b;
-}
-
-.stat-label {
-  font-size: 0.95rem;
-}
-
-/* SIMPLE BULLET LIST */
-.section-bullets {
-  max-width: 70ch;
-  margin: 1rem 0 0;
-  padding-left: 1.3rem;
-}
-
-.section-bullets li {
-  margin-bottom: 0.6rem;
-  line-height: 1.7;
-}
-
-/* NUMBERED STEP-BY-STEP PICTURES */
-.section-steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 1rem;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-
-.section-steps li {
-  position: relative;
-  counter-increment: step;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-align: center;
-}
-
-.section-steps li::before {
-  content: counter(step);
-  position: absolute;
-  top: 0.4rem;
-  left: 0.4rem;
-  width: 1.6rem;
-  height: 1.6rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #c9a24b;
+/* HOVER COLOURS WITH ENOUGH CONTRAST TO READ */
+.resume-button:hover {
   color: #143d19;
-  border-radius: 50%;
-  font-weight: bold;
-  font-size: 0.85rem;
 }
-
-.section-steps img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 0.5rem;
-}
-
-@media (max-width: 768px) {
-  .stat-value {
-    font-size: 2.1rem;
-  }
-
-  .section-steps {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
- 
-
 
 /* ABOUT ME PAGE */
-
 .about-intro {
   display: grid;
   grid-template-columns: minmax(220px, 340px) 1fr;
@@ -1433,6 +1386,7 @@ Project detail additions · CSS
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
+/* MY HEADSHOT */
 .about-photo {
   display: block;
   width: 100%;
@@ -1442,6 +1396,7 @@ Project detail additions · CSS
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
+/* "HI, I'M ABBY" */
 .about-text h2 {
   margin: 0 0 1rem;
   color: #143d19;
@@ -1459,17 +1414,18 @@ Project detail additions · CSS
 }
 
 /* SKILL CARDS */
-
 .about-skills {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.5rem;
 }
 
+/* SKILL CARDS ARE SMALLER THAN THE OTHER CARDS */
 .about-skills .experience-card {
   margin-bottom: 0;
 }
 
+/* ROW OF SKILL TAGS THAT WRAPS ONTO NEW LINES */
 .experience-card .skill-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1479,6 +1435,7 @@ Project detail additions · CSS
   list-style: none;
 }
 
+/* EACH SKILL TAG */
 .experience-card .skill-tags li {
   margin: 0;
   padding: 0.3rem 0.8rem;
@@ -1488,6 +1445,159 @@ Project detail additions · CSS
   font-size: 0.95rem;
 }
 
+/* "VIEW PROJECT" LINK ON THE ABOUT ME TECHNICAL PROJECT CARDS */
+.project-card-link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: bold;
+  color: #143d19;
+}
+
+/* ===== MY JOURNEY TIMELINE (ABOUT ME PAGE) =====
+   HORIZONTAL ON WIDE SCREENS, VERTICAL ON PHONES */
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 2.25rem 0 0;
+  list-style: none;
+}
+
+/* THE HORIZONTAL LINE */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: #143d19;
+  border-radius: 2px;
+}
+
+/* EACH STEP ON THE TIMELINE */
+.timeline-item {
+  position: relative;
+}
+
+/* THE GOLD DOT ON THE LINE ABOVE EACH STEP */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: -2.25rem;
+  left: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+  background-color: #c9a24b;
+  border: 3px solid #143d19;
+  border-radius: 50%;
+}
+
+/* THE YEAR ABOVE EACH STEP */
+.timeline-date {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #143d19;
+}
+
+/* STEP TITLE */
+.timeline-item h3 {
+  margin: 0 0 0.4rem;
+  color: #143d19;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+/* ONE-LINE SUMMARY UNDER THE TITLE */
+.timeline-summary {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* "READ MORE" TOGGLE */
+.timeline-more {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+}
+
+/* THE "READ MORE" TEXT YOU CLICK */
+.timeline-more summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #143d19;
+}
+
+.timeline-more summary:focus-visible {
+  outline: 3px solid #143d19;
+  outline-offset: 3px;
+}
+
+/* WHEN OPEN, THE FULL STORY SITS IN A CREAM CARD */
+.timeline-more[open] {
+  padding: 0.75rem 1rem;
+  background-color: #f4f1ea;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.timeline-more p {
+  margin: 0.6rem 0 0;
+  line-height: 1.6;
+}
+
+/* LINKS TO RELATED PROJECTS INSIDE "READ MORE" */
+.timeline-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-links a {
+  font-weight: bold;
+  color: #143d19;
+}
+
+/* ABOUT ME PAGE: SCREENS 650px WIDE OR SMALLER */
+@media (max-width: 650px) {
+  /* EXPERIENCE */
+  .experience-page {
+    width: 90%;
+    padding: 2rem 0;
+  }
+
+  .experience-title {
+    font-size: 2.3rem;
+  }
+
+  .experience-section > h2 {
+    font-size: 1.6rem;
+  }
+
+  .experience-card {
+    padding: 1.5rem;
+  }
+
+  .experience-card h3 {
+    font-size: 1.3rem;
+  }
+
+  .resume-button {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+}
+
+/* ABOUT ME PAGE: SCREENS 768px WIDE OR SMALLER */
 @media (max-width: 768px) {
   .about-intro {
     grid-template-columns: 1fr;
@@ -1501,16 +1611,202 @@ Project detail additions · CSS
   }
 }
 
-/* "VIEW PROJECT" LINK ON THE ABOUT ME TECHNICAL PROJECT CARDS */
-.project-card-link {
-  display: inline-block;
-  margin-top: 1rem;
-  font-weight: bold;
-  color: #143d19;
+/* ABOUT ME PAGE: SCREENS 900px WIDE OR SMALLER */
+@media (max-width: 900px) {
+  /* PHONES AND SMALL TABLETS: SWITCH TO A VERTICAL TIMELINE */
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0 0 0 2rem;
+  }
+
+  .timeline::before {
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.55rem;
+    right: auto;
+    width: 4px;
+    height: auto;
+  }
+
+  .timeline-item::before {
+    top: 0.1rem;
+    left: -1.95rem;
+  }
 }
 
-/* ===== ACCESSIBILITY ===== */
 
+/* ==================================================
+   8. CONTACT PAGE
+   THE "GET IN TOUCH" CARD WITH MY EMAIL, LINKEDIN AND GITHUB
+   ================================================== */
+
+/* CONTACT PAGE */
+.contact-page {
+  width: 100%;
+  min-height: 650px;
+
+  padding: 4rem 2rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  box-sizing: border-box;
+
+  background-color: #acb7aa;
+}
+
+/* CONTACT ME HEADING */
+.contact-page > h1 {
+  margin: 0 0 3rem;
+
+  color: #143d19;
+
+  font-size: 4rem;
+  text-align: center;
+}
+
+/* GREEN BAR UNDER THE TITLE */
+.contact-page > h1::after {
+  content: "";
+  display: block;
+  width: 200px;
+  height: 4px;
+  margin: 1rem auto 0;
+  background-color: #143d19;
+  border-radius: 2px;
+}
+
+/* CONTACT INFO BOX */
+.contact-card {
+  width: 90%;
+  max-width: 550px;
+
+  padding: 3rem;
+
+  background-color: #f4f1ea;
+
+  border-radius: 12px;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+  text-align: center;
+
+  box-sizing: border-box;
+}
+
+/* GET IN TOUCH CARD */
+.contact-card h2 {
+  margin: 0 0 1rem;
+
+  color: #143d19;
+
+  font-size: 2rem;
+}
+
+/* DESCRIPTION */
+.contact-message {
+  margin: 0 auto 2rem;
+
+  max-width: 400px;
+
+  color: #555;
+
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+/* CONTAINER FOR CONTACT LINKS */
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 1rem;
+}
+
+/* INDIVIDUAL LINKS */
+.contact-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.75rem;
+
+  color: #143d19;
+
+  font-size: 1.15rem;
+  font-weight: bold;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+/* ICONS */
+.contact-link svg {
+  font-size: 1.6rem;
+}
+
+/* HOVER EFFECT */
+.contact-link:hover {
+  color: #c9a24b;
+  text-decoration: none;
+
+  opacity: 0.7;
+
+  transform: translateY(-2px);
+}
+
+/* TURNS GOLD, FADES AND LIFTS WHEN HOVERED */
+.contact-link:hover {
+  color: #143d19;
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* CONTACT PAGE: SCREENS 768px WIDE OR SMALLER */
+@media (max-width: 768px) {
+  /* CONTACT PAGE */
+  .contact-page {
+    min-height: auto;
+    padding: 2rem 1rem;
+  }
+
+  .contact-page > h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-card {
+    width: 100%;
+    padding: 2rem 1rem;
+  }
+
+  .contact-card h2 {
+    font-size: 1.7rem;
+  }
+
+  .contact-message {
+    font-size: 1rem;
+  }
+
+  .contact-link {
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* ==================================================
+   9. ACCESSIBILITY
+   HELPERS FOR SCREEN READERS AND KEYBOARD USERS THAT APPLY ACROSS THE WHOLE SITE
+   ================================================== */
+
+/* ===== ACCESSIBILITY ===== */
 /* HIDES TEXT VISUALLY BUT KEEPS IT FOR SCREEN READERS */
 .sr-only {
   position: absolute;
@@ -1537,16 +1833,9 @@ Project detail additions · CSS
   border-radius: 6px;
 }
 
+/* SLIDES INTO VIEW WHEN SOMEONE TABS TO IT */
 .skip-link:focus {
   top: 1rem;
-}
-
-/* MY NAME IN THE NAV BAR (NOW A PARAGRAPH INSTEAD OF A HEADING) */
-.brand .brand-name {
-  margin: 0;
-  font-size: 2rem;
-  font-weight: bold;
-  line-height: 1.2;
 }
 
 /* CLEAR FOCUS OUTLINES FOR KEYBOARD USERS */
@@ -1557,6 +1846,7 @@ video:focus-visible {
   outline-offset: 3px;
 }
 
+/* GOLD OUTLINES ON DARK BACKGROUNDS SO THEY STAND OUT */
 .home-header a:focus-visible,
 .site-footer a:focus-visible,
 .home-panel a:focus-visible {
@@ -1570,164 +1860,3 @@ section[tabindex="-1"]:focus,
 .reflection-banner:focus {
   outline: none;
 }
-
-/* SHOW THE TILE DESCRIPTION WHEN A TILE IS REACHED WITH THE KEYBOARD, NOT JUST ON HOVER */
-.project-tile:focus-visible .project-overlay {
-  opacity: 1;
-}
-
-/* WRITTEN VIDEO DESCRIPTION UNDER EACH VIDEO */
-.video-description {
-  max-width: 70ch;
-  margin: -1rem 0 2rem;
-  font-size: 0.95rem;
-  color: #1f2d20;
-}
-
-/* HOVER COLOURS WITH ENOUGH CONTRAST TO READ */
-.resume-button:hover {
-  color: #143d19;
-}
-
-.contact-link:hover {
-  color: #143d19;
-  opacity: 1;
-  text-decoration: underline;
-}
-
-@media (max-width: 768px) {
-  .brand .brand-name {
-    font-size: 1.7rem;
-  }
-}
-
-/* ===== MY JOURNEY TIMELINE (ABOUT ME PAGE) =====
-   HORIZONTAL ON WIDE SCREENS, VERTICAL ON PHONES */
-
-.timeline {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1.5rem;
-  margin: 0;
-  padding: 2.25rem 0 0;
-  list-style: none;
-}
-
-/* THE HORIZONTAL LINE */
-.timeline::before {
-  content: "";
-  position: absolute;
-  top: 0.55rem;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background-color: #143d19;
-  border-radius: 2px;
-}
-
-.timeline-item {
-  position: relative;
-}
-
-/* THE GOLD DOT ON THE LINE ABOVE EACH STEP */
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  top: -2.25rem;
-  left: 0;
-  width: 1.1rem;
-  height: 1.1rem;
-  background-color: #c9a24b;
-  border: 3px solid #143d19;
-  border-radius: 50%;
-}
-
-.timeline-date {
-  margin: 0 0 0.25rem;
-  font-size: 0.85rem;
-  font-weight: bold;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #143d19;
-}
-
-.timeline-item h3 {
-  margin: 0 0 0.4rem;
-  color: #143d19;
-  font-size: 1.1rem;
-  line-height: 1.3;
-}
-
-.timeline-summary {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-/* "READ MORE" TOGGLE */
-.timeline-more {
-  margin-top: 0.6rem;
-  font-size: 0.95rem;
-}
-
-.timeline-more summary {
-  cursor: pointer;
-  font-weight: bold;
-  color: #143d19;
-}
-
-.timeline-more summary:focus-visible {
-  outline: 3px solid #143d19;
-  outline-offset: 3px;
-}
-
-.timeline-more[open] {
-  padding: 0.75rem 1rem;
-  background-color: #f4f1ea;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.timeline-more p {
-  margin: 0.6rem 0 0;
-  line-height: 1.6;
-}
-
-.timeline-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  margin: 0.75rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.timeline-links a {
-  font-weight: bold;
-  color: #143d19;
-}
-
-/* PHONES AND SMALL TABLETS: SWITCH TO A VERTICAL TIMELINE */
-@media (max-width: 900px) {
-  .timeline {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    padding: 0 0 0 2rem;
-  }
-
-  .timeline::before {
-    top: 0.5rem;
-    bottom: 0.5rem;
-    left: 0.55rem;
-    right: auto;
-    width: 4px;
-    height: auto;
-  }
-
-  .timeline-item::before {
-    top: 0.1rem;
-    left: -1.95rem;
-  }
-}
-

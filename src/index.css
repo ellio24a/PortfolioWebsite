@@ -1,5 +1,7 @@
 /* STORES THE STYLING RULES FOR THE WHOLE WEBSITE */
+/* THIS FILE LOADS FIRST (FROM MAIN.TSX). APP.CSS LOADS AFTER IT, SO ANY MATCHING RULES IN APP.CSS WIN */
 
+/* DEFAULT SETTINGS FOR THE WHOLE PAGE (FONT, TEXT COLOUR, BACKGROUND, SMOOTHER TEXT) */
 :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -15,6 +17,7 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* DEFAULT LINK STYLE (MY GREEN LINK COLOURS IN APP.CSS REPLACE THE COLOUR) */
 a {
   font-weight: 500;
   color: #5f1b9b;
@@ -25,6 +28,7 @@ a:hover {
   color: #5f1b9b;
 }
 
+/* MAKES THE PAGE FILL THE WHOLE WINDOW AND NEVER SHRINK SMALLER THAN A SMALL PHONE */
 body {
   margin: 0;
   min-width: 320px;
@@ -32,16 +36,19 @@ body {
   width: 100%;
 }
 
+/* THE <div id="root"> THAT REACT DRAWS THE WEBSITE INTO */
 #root {
   width: 100%;
   min-height: 100vh;
 }
 
+/* DEFAULT SIZE FOR MAIN HEADINGS (EACH PAGE SETS ITS OWN SIZE IN APP.CSS) */
 h1 {
   font-size: 3.2em;
   line-height: 1.1;
 }
 
+/* DEFAULT BUTTON STYLE */
 button {
   border-radius: 8px;
   border: 1px solid transparent;
@@ -58,11 +65,13 @@ button:hover {
   border-color: #5f1b9b;
 }
 
+/* OUTLINE AROUND A BUTTON WHEN IT'S REACHED WITH THE KEYBOARD */
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
+/* EXTRA SETTINGS WHEN THE VISITOR'S COMPUTER IS IN LIGHT MODE */
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;

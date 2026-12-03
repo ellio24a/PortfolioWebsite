@@ -1,4 +1,6 @@
-import react from '@vitejs/plugin-react'
+/* SETTINGS FOR VITE, THE TOOL THAT RUNS MY DEVELOPMENT SERVER (npm run dev) AND BUILDS THE FINISHED SITE (npm run build) */
+
+import react from '@vitejs/plugin-react' /* LETS VITE UNDERSTAND REACT AND JSX */
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/

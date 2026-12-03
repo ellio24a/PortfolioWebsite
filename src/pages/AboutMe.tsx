@@ -1,13 +1,14 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom'; /* LINKS TO MY PROJECT PAGES WITHOUT RELOADING THE SITE */
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import headshot from '../assets/about/headshot.jpg';
-import resumePdf from '../assets/about/abigail-elliott-resume.pdf';
+import headshot from '../assets/about/headshot.jpg'; /* MY PHOTO. IMPORTING IT LETS VITE FIND THE FILE AND GIVE IT THE RIGHT ADDRESS ON GITHUB PAGES */
+import resumePdf from '../assets/about/abigail-elliott-resume.pdf'; /* MY RESUME, FOR THE DOWNLOAD BUTTON AT THE BOTTOM OF THE PAGE */
 
 /* SETS UP MY ABOUT ME PAGE: A SHORT INTRODUCTION WITH MY HEADSHOT, MY SKILLS, AND THEN MY EDUCATION AND EXPERIENCE */
 /* EACH ROLE, DEGREE AND PROJECT GETS ITS OWN CARD SO THE VIEWER CAN SCAN THE PAGE EASILY */
 
 /* SKILL GROUPS (EACH ONE BECOMES A CARD OF LITTLE TAGS) */
+/* KEEPING THE CONTENT IN LISTS UP HERE MEANS I CAN UPDATE IT WITHOUT TOUCHING THE PAGE LAYOUT BELOW */
 const skillGroups = [
   {
     title: 'Design',
@@ -45,6 +46,7 @@ const skillGroups = [
 ];
 
 /* TECHNICAL PROJECTS (THE SAME ONES AS ON MY RESUME). "id" MUST MATCH THE PROJECT'S id IN projects.ts */
+/* "type" AND "date" SHOW UNDER THE TITLE, AND EACH "points" ENTRY BECOMES A BULLET POINT */
 const technicalProjects = [
   {
     id: 'project-two',
@@ -146,6 +148,7 @@ const journey: {
   },
 ];
 
+/* THE PAGE LAYOUT, FROM TOP TO BOTTOM: INTRO, JOURNEY TIMELINE, SKILLS, EDUCATION, WORK, TECHNICAL PROJECTS, LEADERSHIP, RESUME BUTTON */
 function AboutMe() {
   return (
     <div className="page">
@@ -153,10 +156,11 @@ function AboutMe() {
 
       <main className="experience-page" id="main"> {/* INITIALIZES THE PAGE */}
 
-        <h1 className="experience-title">About Me</h1>
+        <h1 className="experience-title">About Me</h1> {/* THE PAGE'S ONE MAIN HEADING (ALSO USED FOR THE BROWSER TAB TITLE) */}
 
         {/* INTRODUCTION: HEADSHOT ON THE LEFT, DESCRIPTION ON THE RIGHT */}
         <section className="about-intro">
+          {/* alt DESCRIBES THE PHOTO FOR SCREEN READERS */}
           <img className="about-photo" src={headshot} alt="Abigail Elliott smiling, with autumn trees behind her" />
 
           <div className="about-text">
@@ -192,7 +196,9 @@ function AboutMe() {
         <section className="experience-section">
           <h2>My Journey to UX & UI</h2>
 
+          {/* AN ORDERED LIST, SO SCREEN READERS ANNOUNCE IT AS STEPS IN ORDER. HORIZONTAL ON A COMPUTER, VERTICAL ON A PHONE (SET IN APP.CSS) */}
           <ol className="timeline">
+            {/* ONE TIMELINE STEP PER ENTRY IN THE "journey" LIST AT THE TOP OF THIS FILE */}
             {journey.map((step) => (
               <li className="timeline-item" key={step.title}>
                 <p className="timeline-date">{step.date}</p>
@@ -200,12 +206,13 @@ function AboutMe() {
                 <p className="timeline-summary">{step.summary}</p>
 
                 {/* FULL STORY, HIDDEN UNTIL "READ MORE" IS CLICKED */}
-                <details className="timeline-more">
+                <details className="timeline-more"> {/* <details> IS A BUILT-IN HTML TOGGLE THAT WORKS WITH THE KEYBOARD AND SCREEN READERS */}
                   <summary>Read more<span className="sr-only"> about {step.title}</span></summary>
                   {step.text.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
 
+                  {/* LINKS TO RELATED PROJECT PAGES (ONLY FOR STEPS THAT HAVE THEM) */}
                   {step.projects && (
                     <ul className="timeline-links">
                       {step.projects.map((project) => (
@@ -228,6 +235,7 @@ function AboutMe() {
           <h2>Skills</h2>
 
           <div className="about-skills">
+            {/* ONE CARD PER SKILL GROUP, EACH SKILL SHOWN AS A LITTLE TAG */}
             {skillGroups.map((group) => (
               <div className="experience-card" key={group.title}>
                 <h3>{group.title}</h3>
@@ -284,6 +292,7 @@ function AboutMe() {
         </section>
 
         <section className="experience-section">
+          {/* WORK EXPERIENCE: ONE CARD PER JOB */}
           <h2>Work Experience</h2>
 
           <div className="experience-card">
@@ -339,11 +348,13 @@ function AboutMe() {
         <section className="experience-section">
           <h2>Technical Projects</h2>
 
+          {/* ONE CARD PER PROJECT IN THE "technicalProjects" LIST AT THE TOP OF THIS FILE */}
           {technicalProjects.map((project) => (
             <div className="experience-card" key={project.id}>
               <h3>{project.title}</h3>
 
               <p className="experience-date">
+                {/* SHOWS e.g. "Group Project · November 2026" (THE DATE IS SKIPPED IF IT'S EMPTY) */}
                 {project.type}{project.date ? ` · ${project.date}` : ''}
               </p>
 
@@ -361,6 +372,7 @@ function AboutMe() {
         </section>
 
         <section className="experience-section">
+          {/* LEADERSHIP & INVOLVEMENT */}
           <h2>Leadership & Involvement</h2>
 
           <div className="experience-card">
@@ -400,6 +412,7 @@ function AboutMe() {
           </div>
         </section>
 
+        {/* RESUME DOWNLOAD BUTTON. "download" SAVES THE FILE WITH A CLEAN NAME INSTEAD OF OPENING IT */}
         <div className="resume-download">
           <a
             href={resumePdf}

@@ -23,6 +23,7 @@ function ContactMe() {
 
           <div className="contact-links"> {/* SETS UP THE LINKS */}
 
+            {/* EMAIL: "mailto:" OPENS THE VISITOR'S EMAIL APP WITH MY ADDRESS FILLED IN */}
             <a
               href="mailto:26185032@studentmail.ul.ie" /* LINK TO EMAIL */
               className="contact-link"
@@ -31,6 +32,8 @@ function ContactMe() {
               <FaEnvelope aria-hidden="true" /> {/* EMAIL LOGO (HIDDEN FROM SCREEN READERS, THE TEXT SAYS IT ALL) */}
               <span>26185032@studentmail.ul.ie</span>
             </a>
+
+            {/* LINKEDIN: OPENS IN A NEW TAB, AND THE HIDDEN TEXT TELLS SCREEN READER USERS THAT IT WILL */}
             <a
               href="https://www.linkedin.com/in/abby-elliott-425474254" /* LINK TO LINKEDIN */
               target="_blank"
@@ -41,6 +44,7 @@ function ContactMe() {
               <span>LinkedIn<span className="sr-only"> (opens in new tab)</span></span>
             </a>
 
+            {/* GITHUB: SAME SET-UP AS LINKEDIN */}
             <a
               href="https://github.com/ellio24a" /* LINK TO GITHUB */
               target="_blank"

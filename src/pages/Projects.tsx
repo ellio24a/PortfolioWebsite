@@ -4,7 +4,7 @@
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { projects } from '../data/projects';
+import { projects } from '../data/projects'; /* THE LIST OF ALL MY PROJECTS AND THEIR CONTENT */
 
 //PHYSICALLY SETS UP THE PROJECT PAGE STRUCTURE
 
@@ -19,6 +19,8 @@ function Projects() {
         <p className="projects-intro">  
           Explore some of my projects.
         </p>
+
+        {/* GRID OF TILES: 3 ACROSS ON A COMPUTER, 1 ACROSS ON A PHONE (SET IN APP.CSS) */}
         <div className="projects-grid">
           {projects.map((project) => (  //USES .MAP TO GO THROUGH ALL THE PROJECT DATA IN PROJECT.TS, IT PROCESS EACH PROJECT INDIVIDUALLY AND CREATES A TILES FOR IT
             <Link
@@ -27,8 +29,11 @@ function Projects() {
               className="project-tile"
               key={project.id} 
             >
+              {/* TILE PICTURE. alt="" BECAUSE THE TITLE IS ALREADY READ OUT BELOW, SO SCREEN READERS DON'T HEAR IT TWICE */}
+              {/* imagePosition (OPTIONAL) CHOOSES WHICH PART OF THE PHOTO STAYS IN VIEW WHEN IT'S CROPPED */}
               <img src={project.image} alt="" className="project-image" style={{ objectPosition: project.imagePosition }} />
 
+              {/* GREEN DESCRIPTION LAYER THAT FADES IN ON HOVER (OR WHEN THE TILE IS REACHED WITH THE KEYBOARD) */}
               <div className="project-overlay">
                 <h2>{project.title}</h2>
 
@@ -36,7 +41,7 @@ function Projects() {
                   {project.shortDescription}
                 </p>
 
-                <span>View Project <span aria-hidden="true">→</span></span>
+                <span>View Project <span aria-hidden="true">→</span></span> {/* THE ARROW IS HIDDEN FROM SCREEN READERS */}
               </div>
             </Link>
           ))}

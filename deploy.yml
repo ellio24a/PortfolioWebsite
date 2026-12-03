@@ -1,0 +1,51 @@
+# BUILDS THE SITE AND PUBLISHES IT TO GITHUB PAGES EVERY TIME YOU PUSH TO main
+# (YAML FILES USE # FOR COMMENTS INSTEAD OF /* */)
+name: Deploy to GitHub Pages
+
+# WHEN THE WORKFLOW RUNS
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # LETS YOU RUN IT BY HAND FROM THE ACTIONS TAB
+
+# WHAT THE WORKFLOW IS ALLOWED TO DO: READ MY CODE AND PUBLISH TO GITHUB PAGES
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# IF I PUSH AGAIN WHILE A DEPLOY IS STILL RUNNING, CANCEL THE OLD ONE AND ONLY PUBLISH THE NEWEST VERSION
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  # JOB 1: BUILD THE WEBSITE ON A FRESH LINUX COMPUTER IN THE CLOUD
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5          # DOWNLOADS MY CODE FROM THE REPO
+
+      - uses: actions/setup-node@v5        # INSTALLS NODE.JS (NEEDED TO RUN npm)
+        with:
+          node-version: 22
+          cache: npm                       # REMEMBERS DOWNLOADED PACKAGES SO LATER RUNS ARE FASTER
+
+      - run: npm install                   # INSTALLS REACT, VITE AND MY OTHER PACKAGES (npm ci WAS TOO STRICT ABOUT MY LOCKFILE)
+      - run: npm run build                 # CHECKS THE TYPESCRIPT AND BUILDS THE FINISHED SITE INTO dist/ (THE RUN STOPS HERE IF THERE ARE ERRORS)
+
+      - uses: actions/configure-pages@v5   # SETS UP GITHUB PAGES FOR THIS REPO
+      - uses: actions/upload-pages-artifact@v5   # PACKAGES THE dist/ FOLDER READY TO PUBLISH
+        with:
+          path: dist
+
+  # JOB 2: PUBLISH THE BUILT SITE. "needs: build" MEANS IT ONLY RUNS IF THE BUILD SUCCEEDED
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}   # SHOWS THE LIVE LINK ON THE ACTIONS PAGE
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5      # PUTS THE NEW VERSION LIVE AT ellio24a.github.io/PortfolioWebsite/

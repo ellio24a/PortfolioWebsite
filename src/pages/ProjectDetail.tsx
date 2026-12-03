@@ -1,16 +1,17 @@
 /* SHOWS ONE PROJECT'S PAGE, USING THE ID IN THE URL TO FIND IT IN PROJECTS.TS */
 
-import { Fragment } from 'react';
+import { Fragment } from 'react'; /* LETS ME GROUP ELEMENTS TOGETHER WITHOUT ADDING AN EXTRA BOX TO THE PAGE */
 import type { MouseEvent } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom'; /* useParams READS THE PROJECT ID OUT OF THE WEB ADDRESS */
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { projects } from '../data/projects';
-import type { ProjectSection } from '../data/projects';
+import { projects } from '../data/projects'; /* ALL MY PROJECT CONTENT */
+import type { ProjectSection } from '../data/projects'; /* THE SHAPE OF ONE SECTION, SO TYPESCRIPT CAN CHECK I'M USING IT CORRECTLY */
 
 // SMOOTH-SCROLLS TO A SECTION WHEN A "CONTENTS" LINK IS CLICKED
+/* A FUNCTION THAT MAKES A FUNCTION: scrollTo('dora-problem') GIVES BACK THE CLICK HANDLER FOR THAT SECTION'S LINK */
 const scrollTo = (id: string) => (e: MouseEvent) => {
-  e.preventDefault();
+  e.preventDefault(); /* STOPS THE BROWSER'S NORMAL INSTANT JUMP SO I CAN SCROLL SMOOTHLY INSTEAD */
   const target = document.getElementById(id);
   if (target) {
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -19,26 +20,40 @@ const scrollTo = (id: string) => (e: MouseEvent) => {
 };
 
 // DRAWS ONE SECTION CARD (USED FOR BOTH THE GROUP REPORT AND THE REFLECTION)
+/* "index" IS THE SECTION'S POSITION ON THE PAGE, USED TO SWAP THE PICTURE BETWEEN THE RIGHT AND LEFT SIDE */
 function Section({ section, index }: { section: ProjectSection; index: number }) {
   return (
     <section
       id={section.id}
-      tabIndex={-1}
+      tabIndex={-1} /* LETS THE CONTENTS LINKS MOVE FOCUS HERE */
+      /* BUILDS THE CLASS LIST: has-image GIVES THE TEXT + PICTURE LAYOUT, AND image-left PUTS THE PICTURE ON THE LEFT FOR EVERY SECOND SECTION */
       className={[
         'project-detail-section',
         section.image ? 'has-image' : '',
         section.image && index % 2 === 1 ? 'image-left' : '',
       ].join(' ')}
     >
+      {/* SECTION PICTURE (OPTIONAL) */}
       {section.image && (
         <img className="section-image" src={section.image.src} alt={section.image.alt} />
       )}
 
       <div className="section-text">
+        {/* EVERYTHING BELOW IS OPTIONAL: EACH PART ONLY SHOWS UP IF THAT SECTION IN PROJECTS.TS INCLUDES IT */}
+        {/* SMALL PHOTO FLOATED BESIDE THE TEXT. CLICKING IT OPENS THE FULL-SIZED VERSION IN A NEW TAB */}
+        {section.thumbnail && (
+          <a className="section-thumb" href={section.thumbnail.full} target="_blank" rel="noreferrer">
+            <img src={section.thumbnail.thumb} alt={section.thumbnail.alt} />
+            <span className="sr-only"> (opens full size in a new tab)</span>
+          </a>
+        )}
+
         <h2>{section.heading}</h2>
 
+        {/* BIG HIGHLIGHTED QUOTE, e.g. THE "CLICK INTO THE MOMENT" SLOGAN */}
         {section.quote && <blockquote className="project-quote">{section.quote}</blockquote>}
 
+        {/* ONE <p> PER PARAGRAPH. "?." MEANS SKIP THIS IF THE SECTION HAS NO PARAGRAPHS */}
         {section.paragraphs?.map((text, i) => (
           <p key={i}>{text}</p>
         ))}
@@ -81,6 +96,7 @@ function Section({ section, index }: { section: ProjectSection; index: number })
           <div className="section-items">
             {section.items.map((item) => (
               <div className={item.images ? 'section-item has-pics' : 'section-item'} key={item.title}>
+                {/* PICTURES ON THE LEFT OF THE CARD (OPTIONAL) */}
                 {item.images && (
                   <div className="section-item-pics">
                     {item.images.map((img) => (
@@ -101,6 +117,21 @@ function Section({ section, index }: { section: ProjectSection; index: number })
           </div>
         )}
 
+        {/* ROW OF THUMBNAILS, EACH ONE OPENS ITS FULL-SIZED PHOTO IN A NEW TAB */}
+        {section.thumbnails && (
+          <div className="section-thumbs">
+            {section.thumbnails.map((photo) => (
+              <figure key={photo.full}>
+                <a href={photo.full} target="_blank" rel="noreferrer">
+                  <img src={photo.thumb} alt={photo.alt} />
+                  <span className="sr-only"> (opens full size in a new tab)</span>
+                </a>
+                {photo.caption && <figcaption>{photo.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
+
         {/* PHOTOS WITH CAPTIONS */}
         {section.gallery && (
           <div className="section-gallery">
@@ -113,6 +144,7 @@ function Section({ section, index }: { section: ProjectSection; index: number })
           </div>
         )}
 
+        {/* NUMBERED LIST OF SOURCES, EACH WITH A LINK THAT OPENS IN A NEW TAB */}
         {section.references && (
           <ol className="project-references">
             {section.references.map((ref) => (
@@ -130,10 +162,12 @@ function Section({ section, index }: { section: ProjectSection; index: number })
   );
 }
 
+/* THE MAIN COMPONENT FOR A PROJECT PAGE */
 function ProjectDetail() {
   const { projectId } = useParams(); // e.g. "project-one" FROM /projects/project-one
-  const project = projects.find((p) => p.id === projectId);
+  const project = projects.find((p) => p.id === projectId); /* LOOKS THROUGH ALL MY PROJECTS FOR THE ONE WITH A MATCHING ID */
 
+  /* IF THE ADDRESS DOESN'T MATCH ANY PROJECT (e.g. A TYPO), SHOW A SIMPLE "NOT FOUND" PAGE INSTEAD OF CRASHING */
   if (!project) {
     return (
       <div className="page">
@@ -147,11 +181,12 @@ function ProjectDetail() {
     );
   }
 
-  const technologies = project.technologies.filter(Boolean);
+  const technologies = project.technologies.filter(Boolean); /* REMOVES ANY EMPTY ENTRIES SO NO BLANK TAGS SHOW UP */
 
   // PERSONAL REFLECTION (BANNER + ITS OWN SECTIONS)
   const reflection = project.reflection;
-  const reflectionAfter = reflection?.placeAfter;
+  const reflectionAfter = reflection?.placeAfter; /* ID OF THE SECTION THE REFLECTION COMES AFTER (OPTIONAL) */
+  /* BUILT ONCE HERE SO IT CAN BE DROPPED IN WHEREVER "placeAfter" SAYS */
   const reflectionBlock = reflection && (
     <div className="reflection">
       <div className="reflection-banner" id="reflection" tabIndex={-1}>
@@ -163,6 +198,7 @@ function ProjectDetail() {
         <Section section={section} index={index} key={section.id} />
       ))}
 
+      {/* SMALL LABEL SO READERS KNOW WHERE MY PERSONAL PART STOPS */}
       <div className="reflection-end">End of my reflection</div>
     </div>
   );
@@ -185,17 +221,17 @@ function ProjectDetail() {
           <video
             className={project.videoSquare ? 'project-media is-square' : 'project-media'}
             src={project.video}
-            poster={project.videoPoster}
+            poster={project.videoPoster} /* PICTURE SHOWN BEFORE THE VIDEO STARTS */
             controls
-            playsInline
-            preload="metadata"
+            playsInline /* STOPS PHONES FROM FORCING THE VIDEO INTO FULL SCREEN */
+            preload="metadata" /* ONLY LOADS THE VIDEO'S LENGTH AND FIRST FRAME UNTIL PLAY IS PRESSED, SO THE PAGE LOADS FASTER */
             aria-label={`${project.title} video`}
-            aria-describedby={project.videoDescription ? 'video-description' : undefined}
+            aria-describedby={project.videoDescription ? 'video-description' : undefined} /* POINTS SCREEN READERS TO THE HIDDEN VIDEO DESCRIPTION BELOW */
           />
         ) : (
-          project.image && (
+          project.image && !project.hideImageOnPage && ( /* SOME PROJECTS ONLY USE THEIR IMAGE FOR THE TILE */
             <img
-              className={project.imagePortrait ? 'project-media is-portrait' : 'project-media'}
+              className={project.imagePortrait ? 'project-media is-portrait' : 'project-media'} /* TALL PHOTOS GET THEIR OWN STYLE SO THEY AREN'T CROPPED */
               src={project.image}
               alt={project.title}
             />
@@ -224,7 +260,7 @@ function ProjectDetail() {
         {/* CONTENTS LINKS (ONLY WHEN THERE ARE SEVERAL SECTIONS) */}
         {project.sections.length > 2 && (
           <nav className="project-contents" aria-label="Contents">
-            <span>Contents</span>
+            <span>Contents</span> {/* ONE LINK PER SECTION, PLUS THE "MY REFLECTION" LINK IN THE RIGHT PLACE */}
             {project.sections.map((section) => (
               <Fragment key={section.id}>
                 <a href={`#${section.id}`} onClick={scrollTo(section.id)}>
@@ -237,6 +273,7 @@ function ProjectDetail() {
                 )}
               </Fragment>
             ))}
+            {/* IF THE REFLECTION HAS NO "placeAfter", ITS LINK GOES AT THE END OF THE ROW */}
             {reflection && !reflectionAfter && (
               <a className="contents-reflection" href="#reflection" onClick={scrollTo('reflection')}>
                 {reflection.title}
@@ -260,7 +297,7 @@ function ProjectDetail() {
         {/* TECHNOLOGIES (HIDDEN IF THE LIST IS EMPTY) */}
         {technologies.length > 0 && (
           <section className="project-detail-section">
-            <h2>Tools &amp; Skills</h2>
+            <h2>Tools &amp; Skills</h2> {/* &amp; IS HOW YOU WRITE "&" IN JSX */}
             <div className="technology-list">
               {technologies.map((tech) => (
                 <span key={tech}>{tech}</span>

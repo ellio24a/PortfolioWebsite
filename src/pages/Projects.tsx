@@ -1,9 +1,9 @@
 /* SETS UP THE PROJECT PAGE STRUCTURE AND CONTENT */
 /* SETS UP THE ROUTING FOR THE PROJECT TILES */
 
-import { Link } from 'react-router-dom';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import { Link } from 'react-router-dom'; /* LINKS TO EACH PROJECT PAGE WITHOUT RELOADING THE SITE */
+import Navbar from '../components/Navbar'; /* MY HEADER WITH THE PAGE LINKS, SHOWN AT THE TOP OF EVERY PAGE */
+import Footer from '../components/Footer'; /* MY FOOTER WITH THE COPYRIGHT AND CONTACT ICONS, SHOWN AT THE BOTTOM OF EVERY PAGE */
 import { projects } from '../data/projects'; /* THE LIST OF ALL MY PROJECTS AND THEIR CONTENT */
 
 //PHYSICALLY SETS UP THE PROJECT PAGE STRUCTURE
@@ -14,8 +14,9 @@ function Projects() {
       <Navbar />
 
       <main className="projects-page" id="main">
-        <h1>Projects</h1>
+        <h1>Projects</h1> {/* THE PAGE'S ONE MAIN HEADING (ALSO USED FOR THE BROWSER TAB TITLE) */}
 
+        {/* SHORT LINE UNDER THE HEADING */}
         <p className="projects-intro">  
           Explore some of my projects.
         </p>

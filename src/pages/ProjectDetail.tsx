@@ -1,10 +1,10 @@
 /* SHOWS ONE PROJECT'S PAGE, USING THE ID IN THE URL TO FIND IT IN PROJECTS.TS */
 
 import { Fragment } from 'react'; /* LETS ME GROUP ELEMENTS TOGETHER WITHOUT ADDING AN EXTRA BOX TO THE PAGE */
-import type { MouseEvent } from 'react';
+import type { MouseEvent } from 'react'; /* THE TYPE FOR A CLICK, SO TYPESCRIPT KNOWS WHAT "e" IS IN scrollTo BELOW */
 import { Link, useParams } from 'react-router-dom'; /* useParams READS THE PROJECT ID OUT OF THE WEB ADDRESS */
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import Navbar from '../components/Navbar'; /* MY HEADER WITH THE PAGE LINKS, SHOWN AT THE TOP OF EVERY PAGE */
+import Footer from '../components/Footer'; /* MY FOOTER WITH THE COPYRIGHT AND CONTACT ICONS, SHOWN AT THE BOTTOM OF EVERY PAGE */
 import { projects } from '../data/projects'; /* ALL MY PROJECT CONTENT */
 import type { ProjectSection } from '../data/projects'; /* THE SHAPE OF ONE SECTION, SO TYPESCRIPT CAN CHECK I'M USING IT CORRECTLY */
 
@@ -12,9 +12,9 @@ import type { ProjectSection } from '../data/projects'; /* THE SHAPE OF ONE SECT
 /* A FUNCTION THAT MAKES A FUNCTION: scrollTo('dora-problem') GIVES BACK THE CLICK HANDLER FOR THAT SECTION'S LINK */
 const scrollTo = (id: string) => (e: MouseEvent) => {
   e.preventDefault(); /* STOPS THE BROWSER'S NORMAL INSTANT JUMP SO I CAN SCROLL SMOOTHLY INSTEAD */
-  const target = document.getElementById(id);
+  const target = document.getElementById(id); /* FINDS THE SECTION WITH THAT ID ON THE PAGE */
   if (target) {
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' }); /* GLIDES DOWN SO THE SECTION SITS AT THE TOP OF THE SCREEN */
     target.focus({ preventScroll: true }); // SO SCREEN READERS CONTINUE READING FROM THE SECTION
   }
 };
@@ -128,7 +128,7 @@ function Section({ section, index }: { section: ProjectSection; index: number })
                   <img src={photo.thumb} alt={photo.alt} />
                   <span className="sr-only"> (opens full size in a new tab)</span>
                 </a>
-                {photo.caption && <figcaption>{photo.caption}</figcaption>}
+                {photo.caption && <figcaption>{photo.caption}</figcaption>} {/* CAPTION UNDER THE THUMBNAIL (OPTIONAL) */}
               </figure>
             ))}
           </div>
@@ -175,8 +175,9 @@ function ProjectDetail() {
       <div className="page">
         <Navbar />
         <main className="project-detail-page" id="main">
+          {/* BACK LINK. THE ARROW IS HIDDEN SO SCREEN READERS JUST HEAR "BACK TO PROJECTS" */}
           <Link to="/projects" className="back-to-projects"><span aria-hidden="true">←</span> Back to Projects</Link>
-          <h1>Project not found</h1>
+          <h1>Project not found</h1> {/* THE MAIN HEADING, SO SCREEN READERS STILL KNOW WHERE THEY ARE */}
         </main>
         <Footer />
       </div>
@@ -196,6 +197,7 @@ function ProjectDetail() {
         {reflection.subtitle && <p>{reflection.subtitle}</p>}
       </div>
 
+      {/* EACH REFLECTION SECTION USES THE SAME SECTION CARD AS THE GROUP REPORT */}
       {reflection.sections.map((section, index) => (
         <Section section={section} index={index} key={section.id} />
       ))}
@@ -210,6 +212,7 @@ function ProjectDetail() {
       <Navbar />
 
       <main className="project-detail-page" id="main">
+        {/* BACK LINK. THE ARROW IS HIDDEN SO SCREEN READERS JUST HEAR "BACK TO PROJECTS" */}
         <Link to="/projects" className="back-to-projects"><span aria-hidden="true">←</span> Back to Projects</Link>
 
         {/* TITLE + TAGLINE */}
@@ -247,7 +250,7 @@ function ProjectDetail() {
           </p>
         )}
 
-        {/* QUICK FACTS STRIP */}
+        {/* QUICK FACTS STRIP. <dl> IS A LIST OF LABELS (dt) AND VALUES (dd) THAT SCREEN READERS READ AS PAIRS */}
         {project.facts && (
           <dl className="project-facts">
             {project.facts.map((fact) => (

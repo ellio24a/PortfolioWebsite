@@ -1,26 +1,27 @@
+/* TYPESCRIPT SETTINGS FOR MY WEBSITE CODE (EVERYTHING IN THE src FOLDER) */
 {
   "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
-    "target": "es2023",
-    "lib": ["ES2023", "DOM"],
-    "module": "esnext",
-    "types": ["vite/client"],
-    "allowArbitraryExtensions": true,
-    "skipLibCheck": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo", /* WHERE TYPESCRIPT SAVES NOTES SO THE NEXT CHECK IS FASTER */
+    "target": "es2023",              /* WHICH VERSION OF JAVASCRIPT MY CODE IS WRITTEN FOR */
+    "lib": ["ES2023", "DOM"],        /* LETS ME USE MODERN JAVASCRIPT AND BROWSER THINGS LIKE "document" */
+    "module": "esnext",              /* USES MODERN import/export SYNTAX */
+    "types": ["vite/client"],        /* LETS ME IMPORT IMAGES, VIDEOS AND PDFS AS FILES */
+    "allowArbitraryExtensions": true, /* ALLOWS IMPORTS OF FILE TYPES TYPESCRIPT DOESN'T KNOW ABOUT */
+    "skipLibCheck": true,            /* DOESN'T RE-CHECK THE PACKAGES I INSTALLED, ONLY MY OWN CODE (FASTER) */
 
-    /* Bundler mode */
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
-    "moduleDetection": "force",
-    "noEmit": true,
-    "jsx": "react-jsx",
+    /* BUNDLER MODE: SETTINGS THAT LET VITE HANDLE THE FILES INSTEAD OF TYPESCRIPT */
+    "moduleResolution": "bundler",       /* FINDS IMPORTED FILES THE SAME WAY VITE DOES */
+    "allowImportingTsExtensions": true,  /* ALLOWS IMPORTS LIKE './App.tsx' WITH THE ENDING INCLUDED */
+    "verbatimModuleSyntax": true,        /* MAKES ME WRITE "import type" FOR THINGS THAT ARE ONLY TYPES */
+    "moduleDetection": "force",          /* TREATS EVERY FILE AS ITS OWN SEPARATE MODULE */
+    "noEmit": true,                      /* TYPESCRIPT ONLY CHECKS MY CODE. VITE BUILDS THE ACTUAL SITE */
+    "jsx": "react-jsx",                  /* LETS ME WRITE HTML-STYLE JSX INSIDE MY REACT FILES */
 
-    /* Linting */
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    /* LINTING: EXTRA CHECKS THAT STOP THE BUILD IF I LEAVE MISTAKES IN */
+    "noUnusedLocals": true,              /* ERRORS ON IMPORTS OR VARIABLES I NEVER USE (THIS CAUGHT MY UNUSED doraReport IMPORT) */
+    "noUnusedParameters": true,          /* ERRORS ON FUNCTION INPUTS I NEVER USE */
+    "erasableSyntaxOnly": true,          /* ONLY ALLOWS TYPESCRIPT FEATURES THAT CAN BE SIMPLY REMOVED TO GET PLAIN JAVASCRIPT */
+    "noFallthroughCasesInSwitch": true   /* STOPS ONE "case" IN A switch ACCIDENTALLY RUNNING INTO THE NEXT */
   },
-  "include": ["src"]
+  "include": ["src"]                     /* CHECK EVERY FILE IN THE src FOLDER */
 }

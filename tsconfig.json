@@ -1,7 +1,9 @@
+/* THE MAIN TYPESCRIPT SETTINGS FILE. IT DOESN'T CHECK ANY FILES ITSELF ("files" IS EMPTY),
+   IT JUST POINTS TO THE TWO FILES BELOW, ONE FOR MY WEBSITE CODE AND ONE FOR MY VITE SETTINGS FILE */
 {
   "files": [],
   "references": [
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" }
+    { "path": "./tsconfig.app.json" },  /* SETTINGS FOR EVERYTHING IN src (MY WEBSITE) */
+    { "path": "./tsconfig.node.json" }  /* SETTINGS FOR vite.config.ts */
   ]
 }

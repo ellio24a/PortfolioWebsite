@@ -3,11 +3,11 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'; /* REACT ROUTER TOOLS FOR SWITCHING PAGES WITHOUT RELOADING THE WHOLE SITE */
 
 /* EACH PAGE OF MY WEBSITE */
-import Home from './pages/Home';
-import Projects from './pages/Projects';
-import ProjectDetail from './pages/ProjectDetail';
-import AboutMe from './pages/AboutMe';
-import ContactMe from './pages/ContactMe';
+import Home from './pages/Home'; /* THE LANDING PAGE WITH THE TWO PICTURE PANELS */
+import Projects from './pages/Projects'; /* THE GRID OF ALL MY PROJECT TILES */
+import ProjectDetail from './pages/ProjectDetail'; /* ONE PAGE THAT SHOWS ANY PROJECT, DEPENDING ON THE ADDRESS */
+import AboutMe from './pages/AboutMe'; /* MY INTRODUCTION, TIMELINE, SKILLS AND EXPERIENCE */
+import ContactMe from './pages/ContactMe'; /* MY EMAIL, LINKEDIN AND GITHUB */
 
 import RouteFocus from './components/RouteFocus'; /* ACCESSIBILITY HELPER THAT RUNS EVERY TIME THE PAGE CHANGES */
 

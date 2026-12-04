@@ -2,7 +2,7 @@
    1. SETS THE BROWSER TAB TITLE FROM THE PAGE'S MAIN HEADING (SCREEN READERS READ THIS FIRST)
    2. SCROLLS TO THE TOP AND MOVES FOCUS TO THE MAIN HEADING, SO SCREEN READERS ANNOUNCE THE NEW PAGE */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react'; /* useEffect RUNS CODE AFTER THE PAGE DRAWS, AND useRef REMEMBERS A VALUE BETWEEN PAGE CHANGES */
 import { useLocation } from 'react-router-dom'; /* GIVES ME THE CURRENT WEB ADDRESS SO I KNOW WHEN THE PAGE CHANGES */
 
 function RouteFocus() {

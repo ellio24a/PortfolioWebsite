@@ -1,23 +1,24 @@
+/* TYPESCRIPT SETTINGS FOR vite.config.ts, WHICH RUNS IN NODE.JS ON MY COMPUTER INSTEAD OF IN THE BROWSER */
 {
   "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
-    "target": "es2023",
-    "lib": ["ES2023"],
-    "types": ["node"],
-    "skipLibCheck": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo", /* WHERE TYPESCRIPT SAVES NOTES SO THE NEXT CHECK IS FASTER */
+    "target": "es2023",              /* WHICH VERSION OF JAVASCRIPT THE FILE IS WRITTEN FOR */
+    "lib": ["ES2023"],               /* MODERN JAVASCRIPT, BUT NO BROWSER THINGS SINCE THIS DOESN'T RUN IN A BROWSER */
+    "types": ["node"],               /* LETS THE FILE USE NODE.JS FEATURES */
+    "skipLibCheck": true,            /* DOESN'T RE-CHECK THE PACKAGES I INSTALLED (FASTER) */
 
-    /* Bundler mode */
-    "module": "nodenext",
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
-    "moduleDetection": "force",
-    "noEmit": true,
+    /* BUNDLER MODE: HOW IMPORTS ARE HANDLED */
+    "module": "nodenext",                /* USES NODE.JS'S OWN IMPORT RULES */
+    "allowImportingTsExtensions": true,  /* ALLOWS IMPORTS WITH THE .ts ENDING INCLUDED */
+    "verbatimModuleSyntax": true,        /* MAKES ME WRITE "import type" FOR THINGS THAT ARE ONLY TYPES */
+    "moduleDetection": "force",          /* TREATS THE FILE AS ITS OWN SEPARATE MODULE */
+    "noEmit": true,                      /* ONLY CHECKS THE CODE, DOESN'T CREATE ANY NEW FILES */
 
-    /* Linting */
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    /* LINTING: EXTRA CHECKS THAT STOP THE BUILD IF I LEAVE MISTAKES IN */
+    "noUnusedLocals": true,              /* ERRORS ON IMPORTS OR VARIABLES I NEVER USE */
+    "noUnusedParameters": true,          /* ERRORS ON FUNCTION INPUTS I NEVER USE */
+    "erasableSyntaxOnly": true,          /* ONLY ALLOWS TYPESCRIPT FEATURES THAT CAN BE SIMPLY REMOVED */
+    "noFallthroughCasesInSwitch": true   /* STOPS ONE "case" IN A switch ACCIDENTALLY RUNNING INTO THE NEXT */
   },
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts"]          /* THE ONLY FILE THESE SETTINGS APPLY TO */
 }

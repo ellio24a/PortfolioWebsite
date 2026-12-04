@@ -24,6 +24,7 @@ a {
   text-decoration: inherit;
 }
 
+/* LINKS GET DARKER WHEN HOVERED */
 a:hover {
   color: #5f1b9b;
 }
@@ -61,6 +62,7 @@ button {
   transition: border-color 0.25s;
 }
 
+/* BUTTON BORDER TURNS PURPLE WHEN HOVERED */
 button:hover {
   border-color: #5f1b9b;
 }
@@ -78,10 +80,12 @@ button:focus-visible {
     background-color: #acb7aa;
   }
 
+  /* LIGHTER LINK COLOR WHEN HOVERED IN LIGHT MODE */
   a:hover {
     color: #747bff;
   }
 
+  /* LIGHT BUTTONS IN LIGHT MODE */
   button {
     background-color: #f9f9f9;
   }

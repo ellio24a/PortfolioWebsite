@@ -20,23 +20,23 @@
 
 /* SALIM CODE */
 body {
-  margin: 0; /* Remove default body margin */
-  font-family: 'Helvetica Neue', Arial, sans-serif; /* Set default font family */
-  color: #1f2d20; /* Set default text color */
-  line-height: 1.6; /* Set line height for better readability */
-  background-color: #acb7aa; /* Set background color to light gray */
-  font-size: 18px; /* Set a default font-size */
+  margin: 0; /* REMOVE THE DEFAULT BODY MARGIN */
+  font-family: 'Helvetica Neue', Arial, sans-serif; /* SET THE DEFAULT FONT FAMILY */
+  color: #1f2d20; /* SET THE DEFAULT TEXT COLOR */
+  line-height: 1.6; /* SET THE LINE HEIGHT FOR BETTER READABILITY */
+  background-color: #acb7aa; /* SET THE BACKGROUND COLOR TO LIGHT GRAY */
+  font-size: 18px; /* SET A DEFAULT FONT SIZE */
 }
 
 /* DEFAULT LINK COLOUR FOR THE WHOLE SITE */
 a {
-  text-decoration: none; /* Remove underline from links */
-  color: #2f6b37; /* Set link color to purple */
+  text-decoration: none; /* REMOVE THE UNDERLINE FROM LINKS */
+  color: #2f6b37; /* SET THE LINK COLOR TO PURPLE */
 }
 
 /* LINKS GET UNDERLINED AND DARKER WHEN HOVERED */
 a:hover {
-  text-decoration: underline; /* Underline links on hover */
+  text-decoration: underline; /* UNDERLINE LINKS ON HOVER */
   color: #143d19; 
 }
 
@@ -60,7 +60,7 @@ a:hover {
 
   background-color: #143d19;
   color: white;
-  /**border-bottom: 4px solid #b5593c**/
+  /* OLD ORANGE BOTTOM BORDER, TURNED OFF: border-bottom: 4px solid #b5593c */
 }
 
 /* MY NAME (OLD HEADING VERSION, KEPT IN CASE I SWITCH BACK) */
@@ -121,18 +121,22 @@ a:hover {
     gap: 1rem;
   }
 
+  /* MY NAME AND TITLE ARE CENTERED ON SMALL SCREENS */
   .brand {
     text-align: center;
   }
 
+  /* SMALLER NAME HEADING ON PHONES */
   .brand h1 {
     font-size: 1.7rem;
   }
 
+  /* SMALLER JOB TITLE UNDER MY NAME */
   .brand p {
     font-size: 0.9rem;
   }
 
+  /* NAV LINKS WRAP ONTO EXTRA LINES AND STAY CENTERED INSTEAD OF SQUISHING */
   .home-nav {
     width: 100%;
 
@@ -143,10 +147,12 @@ a:hover {
     gap: 0.75rem 1.25rem;
   }
 
+  /* SMALLER NAV LINKS ON PHONES */
   .home-nav a {
     font-size: 1rem;
   }
 
+  /* SMALLER NAME ON PHONES */
   .brand .brand-name {
     font-size: 1.7rem;
   }
@@ -230,15 +236,15 @@ a:hover {
   height: calc(100vh - 90px);
   display: flex;
 
-  gap: 1rem;             /* white space between the two pictures */
-  padding: 1rem;         /* white space around them and under the header */
-  box-sizing: border-box;  /* keeps the padding inside the 100vh height */
+  gap: 1rem;             /* WHITE SPACE BETWEEN THE TWO PICTURES */
+  padding: 1rem;         /* WHITE SPACE AROUND THEM AND UNDER THE HEADER */
+  box-sizing: border-box;  /* KEEPS THE PADDING INSIDE THE 100vh HEIGHT */
   background-color: #acb7aa;
 }
 
 /* EACH OF THE TWO PICTURE PANELS (THEY SHARE THE SPACE EQUALLY) */
 .home-panel {
-  flex: 1;                 /* replaces width: 50% so the gap fits */
+  flex: 1;                 /* REPLACES width: 50% SO THE GAP FITS */
   height: 100%;
 
   position: relative;
@@ -250,8 +256,8 @@ a:hover {
   background-size: cover;
   background-position: center;
 
-  border-radius: 10px;     /* rounded corners (optional) */
-  overflow: hidden;        /* keeps the dark overlay inside the corners */
+  border-radius: 10px;     /* ROUNDED CORNERS (OPTIONAL) */
+  overflow: hidden;        /* KEEPS THE DARK OVERLAY INSIDE THE CORNERS */
 }
 
 /* DARKEN BACKGROUND IMAGES */
@@ -317,6 +323,7 @@ a:hover {
     flex-direction: column;
   }
 
+  /* EACH PANEL TAKES THE FULL WIDTH AND A FIXED HEIGHT WHEN THEY STACK */
   .home-panel {
     width: 100%;
     height: 450px;
@@ -325,14 +332,17 @@ a:hover {
     background-position: center;
   }
 
+  /* LESS PADDING INSIDE THE PANELS */
   .panel-content {
     padding: 1rem;
   }
 
+  /* SMALLER PANEL HEADINGS */
   .panel-content h2 {
     font-size: 2rem;
   }
 
+  /* SMALLER LEARN MORE BUTTONS */
   .learn-more {
     padding: 0.75rem 1.25rem;
     font-size: 1rem;
@@ -413,7 +423,7 @@ a:hover {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;   /* fills the tile without stretching */
+  object-fit: cover;   /* FILLS THE TILE WITHOUT STRETCHING */
   display: block;
 }
 
@@ -496,15 +506,18 @@ a:hover {
     padding: 2rem 0;
   }
 
+  /* SMALLER PAGE HEADING ON PHONES */
   .projects-page h1 {
     font-size: 2.3rem;
   }
 
+  /* ONE COLUMN OF TILES INSTEAD OF A GRID */
   .projects-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
 
+  /* SHORTER TILES ON PHONES */
   .project-tile {
     height: 250px;
   }
@@ -575,6 +588,7 @@ a:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
+/* SECTION HEADINGS: DARK GREEN WITH SPACE UNDERNEATH */
 .project-detail-section h2 {
   margin: 0 0 1rem;
 
@@ -583,6 +597,7 @@ a:hover {
   font-size: 1.7rem;
 }
 
+/* SECTION PARAGRAPHS WITH COMFORTABLE LINE SPACING */
 .project-detail-section p {
   margin: 0;
 
@@ -610,10 +625,8 @@ a:hover {
   font-weight: bold;
 }
 
-/* ===== PROJECT DETAIL PAGE – NEW STYLES =====
-   PASTE THIS AT THE BOTTOM OF App.css, AFTER EVERYTHING ELSE
-   (OUTSIDE ANY @media BLOCK). IF YOU PASTED THE EARLIER VERSION,
-   DELETE THAT FIRST AND USE THIS INSTEAD. */
+/* ===== PROJECT DETAIL PAGE STYLES =====
+   THE TITLE, VIDEO, FACTS STRIP, CONTENTS LINKS AND SECTION CARDS ON EACH PROJECT PAGE */
 /* TITLE AREA */
 .project-hero {
   /* margin-bottom: 2rem;  TURNED OFF ON PURPOSE: THIS RULE NEVER ACTUALLY WORKED BECAUSE OF A PASTED LABEL ABOVE IT, AND MY SPACING NOW COMES FROM THE GREEN BAR (.project-hero::after) */
@@ -725,6 +738,7 @@ a:hover {
   display: inline-block;
 }
 
+/* KEEPS PARAGRAPHS NARROW ENOUGH TO READ EASILY (70ch IS ABOUT 70 CHARACTERS WIDE) */
 .project-detail-section p {
   max-width: 70ch;
   margin: 0 0 1rem;
@@ -732,6 +746,7 @@ a:hover {
   line-height: 1.75;
 }
 
+/* NO EXTRA SPACE AFTER THE LAST PARAGRAPH IN A SECTION */
 .project-detail-section p:last-child {
   margin-bottom: 0;
 }
@@ -760,6 +775,7 @@ a:hover {
   grid-template-columns: 1fr 1.5fr;
 }
 
+/* SWAPS THE PICTURE TO THE LEFT SIDE */
 .has-image.image-left .section-image {
   order: 0;                         /* PICTURE ON THE LEFT */
 }
@@ -787,6 +803,7 @@ a:hover {
   margin-bottom: 0.6rem;
 }
 
+/* BOLD LINKS IN THE REFERENCE LIST */
 .project-references a {
   font-weight: bold;
 }
@@ -882,6 +899,7 @@ a:hover {
   padding-left: 1.3rem;
 }
 
+/* SPACE BETWEEN BULLET POINTS */
 .section-bullets li {
   margin-bottom: 0.6rem;
   line-height: 1.7;
@@ -936,9 +954,7 @@ a:hover {
 }
 
 /* ===== REFLECTION SECTION =====
-   PASTE THIS AT THE VERY BOTTOM OF App.css (BELOW THE PROJECT DETAIL STYLES).
-   IF YOU ALREADY PASTED AN EARLIER "REFLECTION SECTION" BLOCK, DELETE IT FIRST
-   (FROM ITS "===== REFLECTION SECTION =====" COMMENT TO THE END OF THE FILE). */
+   THE BANNER AND CARDS FOR MY PERSONAL REFLECTION ON A PROJECT PAGE */
 /* THE WHOLE REFLECTION SITS IN A SLIGHTLY DARKER PANEL SO IT'S CLEARLY
    SEPARATE FROM THE GROUP REPORT AROUND IT */
 .reflection {
@@ -984,6 +1000,7 @@ a:hover {
   color: #d9dccf;
 }
 
+/* NO EXTRA SPACE UNDER THE LAST REFLECTION SECTION */
 .reflection .project-detail-section:last-of-type {
   margin-bottom: 0;
 }
@@ -1005,6 +1022,7 @@ a:hover {
   color: #f4f1ea;
 }
 
+/* THE MY REFLECTION BUTTON TURNS GOLD WHEN HOVERED */
 .project-contents a.contents-reflection:hover {
   background-color: #c9a24b;
   color: #143d19;
@@ -1033,6 +1051,7 @@ a:hover {
   align-items: center;
 }
 
+/* STACKS THE CARD'S PICTURES WITH A SMALL GAP BETWEEN THEM */
 .section-item-pics {
   display: grid;
   gap: 0.75rem;
@@ -1054,16 +1073,19 @@ a:hover {
   font-size: 1.2rem;
 }
 
+/* BULLET LIST INSIDE EACH CARD */
 .section-item ul {
   margin: 0;
   padding-left: 1.2rem;
 }
 
+/* SPACE BETWEEN THE CARD'S BULLET POINTS */
 .section-item li {
   margin-bottom: 0.5rem;
   line-height: 1.6;
 }
 
+/* NO EXTRA SPACE AFTER THE LAST BULLET */
 .section-item li:last-child {
   margin-bottom: 0;
 }
@@ -1076,6 +1098,7 @@ a:hover {
   margin-top: 1.5rem;
 }
 
+/* REMOVES THE BROWSER'S DEFAULT SPACE AROUND EACH PHOTO */
 .section-gallery figure {
   margin: 0;
 }
@@ -1105,18 +1128,22 @@ a:hover {
     padding: 2rem 0;
   }
 
+  /* SMALLER PROJECT TITLE ON PHONES */
   .project-detail-page > h1 {
     font-size: 2.3rem;
   }
 
+  /* SMALLER TAGLINE ON PHONES */
   .project-detail-intro {
     font-size: 1.1rem;
   }
 
+  /* LESS PADDING INSIDE EACH SECTION CARD */
   .project-detail-section {
     padding: 1.5rem;
   }
 
+  /* SMALLER SECTION HEADINGS */
   .project-detail-section h2 {
     font-size: 1.4rem;
   }
@@ -1127,45 +1154,55 @@ a:hover {
   }
 
   .project-detail-section.has-image,
+  /* PICTURE AND TEXT STACK INTO ONE COLUMN */
   .has-image.image-left {
     grid-template-columns: 1fr;
     gap: 1.25rem;
   }
 
   .has-image .section-image,
+  /* PICTURE GOES BACK ON TOP AND STOPS STICKING WHEN STACKED */
   .has-image.image-left .section-image {
     order: 0;
     position: static;
   }
 
+  /* SMALLER QUOTE TEXT */
   .project-quote {
     font-size: 1.4rem;
   }
 
+  /* SLIGHTLY SMALLER PARAGRAPH TEXT */
   .project-detail-section p {
     font-size: 1rem;
   }
 
+  /* SMALLER BIG NUMBERS */
   .stat-value {
     font-size: 2.1rem;
   }
 
+  /* STEP PICTURES IN TWO COLUMNS INSTEAD OF FOUR */
   .section-steps {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* LESS PADDING AROUND THE REFLECTION */
   .reflection {
     padding: 0.75rem;
   }
 
+  /* SMALLER REFLECTION BANNER */
   .reflection-banner {
     padding: 2rem 1.25rem;
   }
 
+  /* SMALLER REFLECTION HEADING */
   .reflection-banner h2 {
     font-size: 1.9rem;
   }
 
+  /* CARD PICTURES GO ABOVE THE TEXT INSTEAD OF BESIDE IT */
   .section-item.has-pics {
     grid-template-columns: 1fr;
   }
@@ -1180,12 +1217,14 @@ a:hover {
   margin-top: 1.25rem;
 }
 
+/* EACH THUMBNAIL IN THE ROW IS 200px WIDE */
 .section-thumbs figure {
   margin: 0;
   width: 200px;
 }
 
 .section-thumbs img,
+/* THUMBNAIL PHOTO WITH ROUNDED CORNERS AND A SOFT SHADOW */
 .section-thumb img {
   display: block;
   width: 100%;
@@ -1200,6 +1239,7 @@ a:hover {
   transform: translateY(-3px);
 }
 
+/* SMALL GREEN CAPTION UNDER EACH THUMBNAIL */
 .section-thumbs figcaption {
   margin-top: 0.5rem;
   font-size: 0.9rem;
@@ -1227,6 +1267,7 @@ a:hover {
   grid-template-columns: 200px 1fr;
 }
 
+/* PUTS THE THUMBNAIL ON THE LEFT FOR EVERY SECOND SECTION */
 .has-thumb.thumb-left .section-thumb {
   order: 0;
 }
@@ -1241,12 +1282,14 @@ a:hover {
   }
 
   .has-thumb .section-thumb,
+  /* THUMBNAIL GOES ABOVE THE TEXT AND STOPS STICKING ON PHONES */
   .has-thumb.thumb-left .section-thumb {
     order: 0;
     position: static;
     width: 160px;
   }
 
+  /* TWO THUMBNAILS PER ROW ON PHONES */
   .section-thumbs figure {
     width: calc(50% - 0.75rem);
   }
@@ -1280,7 +1323,7 @@ a:hover {
   display: block;
   width: 180px;
   height: 4px;
-  margin: 1rem auto 0;       /* centred under the title */
+  margin: 1rem auto 0;       /* CENTERED UNDER THE TITLE */
   background-color: #143d19;
   border-radius: 2px;
 }
@@ -1344,6 +1387,7 @@ a:hover {
   padding-left: 1.5rem;
 }
 
+/* SPACE BETWEEN BULLET POINTS ON EACH CARD */
 .experience-card li {
   margin-bottom: 0.4rem;
 }
@@ -1421,12 +1465,14 @@ a:hover {
   font-size: 2rem;
 }
 
+/* INTRO PARAGRAPHS NEXT TO MY PHOTO */
 .about-text p {
   margin: 0 0 1rem;
   line-height: 1.7;
   color: #1f2d20;
 }
 
+/* NO EXTRA SPACE AFTER THE LAST INTRO PARAGRAPH */
 .about-text p:last-child {
   margin-bottom: 0;
 }
@@ -1551,6 +1597,7 @@ a:hover {
   color: #143d19;
 }
 
+/* GREEN OUTLINE WHEN READ MORE IS REACHED WITH THE KEYBOARD */
 .timeline-more summary:focus-visible {
   outline: 3px solid #143d19;
   outline-offset: 3px;
@@ -1564,6 +1611,7 @@ a:hover {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
+/* THE FULL STORY TEXT INSIDE READ MORE */
 .timeline-more p {
   margin: 0.6rem 0 0;
   line-height: 1.6;
@@ -1579,6 +1627,7 @@ a:hover {
   list-style: none;
 }
 
+/* BOLD GREEN LINKS TO RELATED PROJECTS */
 .timeline-links a {
   font-weight: bold;
   color: #143d19;
@@ -1592,22 +1641,27 @@ a:hover {
     padding: 2rem 0;
   }
 
+  /* SMALLER PAGE HEADING ON PHONES */
   .experience-title {
     font-size: 2.3rem;
   }
 
+  /* SMALLER SECTION HEADINGS */
   .experience-section > h2 {
     font-size: 1.6rem;
   }
 
+  /* LESS PADDING INSIDE THE CARDS */
   .experience-card {
     padding: 1.5rem;
   }
 
+  /* SMALLER CARD TITLES */
   .experience-card h3 {
     font-size: 1.3rem;
   }
 
+  /* RESUME BUTTON STRETCHES ACROSS THE WHOLE SCREEN */
   .resume-button {
     width: 100%;
     text-align: center;
@@ -1623,6 +1677,7 @@ a:hover {
     gap: 1.5rem;
   }
 
+  /* PHOTO STAYS A SENSIBLE SIZE AND CENTERED WHEN IT STACKS ABOVE THE TEXT */
   .about-photo {
     max-width: 320px;
     margin: 0 auto;
@@ -1638,6 +1693,7 @@ a:hover {
     padding: 0 0 0 2rem;
   }
 
+  /* THE TIMELINE LINE RUNS DOWN THE LEFT SIDE INSTEAD OF ACROSS */
   .timeline::before {
     top: 0.5rem;
     bottom: 0.5rem;
@@ -1647,6 +1703,7 @@ a:hover {
     height: auto;
   }
 
+  /* MOVES EACH DOT ONTO THE VERTICAL LINE */
   .timeline-item::before {
     top: 0.1rem;
     left: -1.95rem;
@@ -1794,24 +1851,29 @@ a:hover {
     padding: 2rem 1rem;
   }
 
+  /* SMALLER PAGE HEADING ON PHONES */
   .contact-page > h1 {
     font-size: 2.5rem;
     margin-bottom: 2rem;
   }
 
+  /* CONTACT CARD FILLS THE SCREEN WIDTH */
   .contact-card {
     width: 100%;
     padding: 2rem 1rem;
   }
 
+  /* SMALLER CARD HEADING */
   .contact-card h2 {
     font-size: 1.7rem;
   }
 
+  /* SMALLER MESSAGE TEXT */
   .contact-message {
     font-size: 1rem;
   }
 
+  /* LONG LINKS (LIKE MY EMAIL) WRAP INSTEAD OF RUNNING OFF THE SCREEN */
   .contact-link {
     font-size: 0.95rem;
     overflow-wrap: anywhere;
@@ -1875,6 +1937,7 @@ video:focus-visible {
 main:focus,
 h1[tabindex="-1"]:focus,
 section[tabindex="-1"]:focus,
+/* NO OUTLINE ON THE BANNER WHEN A CONTENTS LINK JUMPS TO IT (IT ONLY GETS FOCUS SO SCREEN READERS START READING THERE) */
 .reflection-banner:focus {
   outline: none;
 }

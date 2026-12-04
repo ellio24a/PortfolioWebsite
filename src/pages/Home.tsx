@@ -1,8 +1,8 @@
 /* SETS UP THE HOME PAGE: TWO BIG PICTURE PANELS THAT LINK TO MY PROJECTS AND MY ABOUT ME PAGE */
 
 import { Link } from 'react-router-dom'; {/* REACT ROUTING */}
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import Navbar from '../components/Navbar'; /* MY HEADER WITH THE PAGE LINKS, SHOWN AT THE TOP OF EVERY PAGE */
+import Footer from '../components/Footer'; /* MY FOOTER WITH THE COPYRIGHT AND CONTACT ICONS, SHOWN AT THE BOTTOM OF EVERY PAGE */
 
 function Home() {
   return (

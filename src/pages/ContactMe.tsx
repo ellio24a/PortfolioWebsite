@@ -1,7 +1,7 @@
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import Navbar from '../components/Navbar'; /* MY HEADER WITH THE PAGE LINKS, SHOWN AT THE TOP OF EVERY PAGE */
+import Footer from '../components/Footer'; /* MY FOOTER WITH THE COPYRIGHT AND CONTACT ICONS, SHOWN AT THE BOTTOM OF EVERY PAGE */
 /* REACT ICONS FOR LINKEDIN, EMAIL AND GITHUB */
-import { FaLinkedin, FaEnvelope, FaGithub } from 'react-icons/fa';
+import { FaLinkedin, FaEnvelope, FaGithub } from 'react-icons/fa'; /* THE LINKEDIN, EMAIL AND GITHUB ICONS FROM THE REACT-ICONS PACKAGE */
 
 /* SETS UP THE CONTACT ME PAGE */
 /* FIRST ESTABLISHES THE CONTACT ME HEADEER */

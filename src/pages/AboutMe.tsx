@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'; /* LINKS TO MY PROJECT PAGES WITHOUT RELOADING THE SITE */
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
+import Navbar from '../components/Navbar'; /* MY HEADER WITH THE PAGE LINKS, SHOWN AT THE TOP OF EVERY PAGE */
+import Footer from '../components/Footer'; /* MY FOOTER WITH THE COPYRIGHT AND CONTACT ICONS, SHOWN AT THE BOTTOM OF EVERY PAGE */
 import headshot from '../assets/about/headshot.jpg'; /* MY PHOTO. IMPORTING IT LETS VITE FIND THE FILE AND GIVE IT THE RIGHT ADDRESS ON GITHUB PAGES */
 import resumePdf from '../assets/about/abigail-elliott-resume.pdf'; /* MY RESUME, FOR THE DOWNLOAD BUTTON AT THE BOTTOM OF THE PAGE */
 
